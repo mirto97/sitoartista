@@ -1,0 +1,68 @@
+<div class="contact-form__wrapper">
+  @if (!sent()) {
+    <form class="contact-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <p
+        class="contact-form__status"
+        role="status"
+        aria-live="polite"
+        [attr.data-tone]="statusText() ? 'error' : null"
+      >{{ statusText() }}</p>
+
+      <p class="contact-form__intro">{{ strings.t('contact.intro') }}</p>
+
+      <div class="contact-form__field">
+        <label [attr.for]="fieldId('name')">{{ strings.t('contact.name') }}</label>
+        <input
+          [id]="fieldId('name')"
+          formControlName="name"
+          type="text"
+          required
+          [attr.maxlength]="limits.name.max"
+          autocomplete="name"
+          [attr.aria-describedby]="fieldId('name-error')"
+        />
+        <span class="contact-form__error" [id]="fieldId('name-error')" aria-live="polite">{{ errorTexts().name }}</span>
+      </div>
+
+      <div class="contact-form__field">
+        <label [attr.for]="fieldId('email')">{{ strings.t('contact.email') }}</label>
+        <input
+          [id]="fieldId('email')"
+          formControlName="email"
+          type="email"
+          required
+          [attr.maxlength]="limits.email.max"
+          autocomplete="email"
+          [attr.aria-describedby]="fieldId('email-error')"
+        />
+        <span class="contact-form__error" [id]="fieldId('email-error')" aria-live="polite">{{ errorTexts().email }}</span>
+      </div>
+
+      <div class="contact-form__field">
+        <label [attr.for]="fieldId('message')">{{ strings.t('contact.message') }}</label>
+        <textarea
+          [id]="fieldId('message')"
+          formControlName="message"
+          rows="5"
+          required
+          [attr.maxlength]="limits.message.max"
+          [attr.aria-describedby]="fieldId('message-error')"
+        ></textarea>
+        <span class="contact-form__error" [id]="fieldId('message-error')" aria-live="polite">{{ errorTexts().message }}</span>
+      </div>
+
+      <p class="contact-form__privacy">{{ strings.t('contact.privacy') }}</p>
+
+      <div class="contact-form__honeypot" aria-hidden="true">
+        <label [attr.for]="fieldId('website')">Sito web</label>
+        <input [id]="fieldId('website')" formControlName="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <button type="submit" class="contact-form__submit" [disabled]="submitting()">
+        {{ strings.t(submitting() ? 'contact.sending' : 'contact.send') }}
+      </button>
+    </form>
+  } @else {
+    <p class="contact-form__success">{{ strings.t('contact.success') }}</p>
+  }
+</div>

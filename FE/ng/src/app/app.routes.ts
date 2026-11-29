@@ -17,8 +17,20 @@ export const routes: Routes = [
   { path: 'i-miei-quadri', component: StubPageComponent, title: titleFrom('corridoio.titolo') },
   { path: 'in-vendita', component: StubPageComponent, title: titleFrom('vendita.titolo') },
   { path: 'dimmi-il-tuo-quadro', component: StubPageComponent, title: titleFrom('dimmi.titolo') },
-  { path: 'contatti', component: StubPageComponent, title: titleFrom('contact.title') },
-  { path: 'note-legali', component: StubPageComponent, title: titleFrom('note.titolo') },
+  {
+    path: 'contatti',
+    loadComponent: () =>
+      import('./features/contact/contact-page.component').then((module) => module.ContactPageComponent),
+    title: titleFrom('contact.title'),
+  },
+  {
+    path: 'note-legali',
+    loadComponent: () =>
+      import('./features/legal-notes/legal-notes-page.component').then(
+        (module) => module.LegalNotesPageComponent,
+      ),
+    title: titleFrom('note.titolo'),
+  },
   { path: 'accedi', component: StubPageComponent, title: titleFrom('stub.title') },
   { path: '**', component: NotFoundPageComponent, title: titleFrom('404.title') },
 ];
