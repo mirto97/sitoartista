@@ -2,15 +2,24 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { LayoutService } from './core/layout/layout.service';
+import { LayoutService } from './layout/layout.service';
 import { SITE_NAME } from './core/site-config';
 import { StringsService } from './core/strings/strings.service';
-import { SiteNavComponent } from './core/layout/site-nav/site-nav.component';
-import { SocialLinksComponent } from './core/layout/social-links/social-links.component';
+import { ContactDialogComponent } from './layout/contact-dialog/contact-dialog.component';
+import { ContactDialogTriggerDirective } from './layout/contact-dialog/contact-dialog-trigger.directive';
+import { SiteNavComponent } from './layout/site-nav/site-nav.component';
+import { SocialLinksComponent } from './layout/social-links/social-links.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, SiteNavComponent, SocialLinksComponent],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    ContactDialogComponent,
+    ContactDialogTriggerDirective,
+    SiteNavComponent,
+    SocialLinksComponent,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

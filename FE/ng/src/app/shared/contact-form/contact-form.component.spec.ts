@@ -28,7 +28,7 @@ describe('ContactFormComponent', () => {
     };
     const text = (selector: string) => root.querySelector(selector)?.textContent?.trim() ?? null;
 
-    return { root, submit, fill, submitForm, text };
+    return { fixture, root, submit, fill, submitForm, text };
   }
 
   function fillValid(fill: (field: string, value: string) => void): void {
@@ -105,5 +105,18 @@ describe('ContactFormComponent', () => {
     const { root } = await setup();
     expect(root.querySelector('.contact-form__honeypot')?.getAttribute('aria-hidden')).toBe('true');
     expect(root.querySelector('#test-contact-website')?.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('torna al form vuoto con reset(), anche dopo un invio riuscito', async () => {
+    const { fixture, root, fill, submitForm } = await setup();
+    fillValid(fill);
+    await submitForm();
+    expect(root.querySelector('form')).toBeNull();
+
+    fixture.componentInstance.reset();
+    await fixture.whenStable();
+    expect(root.querySelector('form')).not.toBeNull();
+    expect(root.querySelector<HTMLInputElement>('#test-contact-name')!.value).toBe('');
+    expect(root.querySelector('.contact-form__success')).toBeNull();
   });
 });

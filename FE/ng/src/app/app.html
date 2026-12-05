@@ -13,7 +13,8 @@
 @if (!layout().bare) {
   <footer class="site-footer">
     <app-social-links />
-    <a routerLink="/contatti" class="site-footer__link">{{ strings.t('footer.contattami') }}</a>
+    <a href="/contatti" appContactDialogTrigger class="site-footer__link">{{ strings.t('footer.contattami') }}</a>
     <a routerLink="/note-legali" class="site-footer__link">{{ strings.t('footer.note_legali') }}</a>
   </footer>
+  <app-contact-dialog />
 }

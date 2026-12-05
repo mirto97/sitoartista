@@ -62,7 +62,16 @@ export class ContactFormComponent {
 
   private readonly api = inject(ContactApiService);
   private readonly router = inject(Router);
-  private readonly startedAt = Date.now();
+  private startedAt = Date.now();
+
+  /** Riporta il form allo stato iniziale, come appena mostrato: il pannello lo usa a ogni apertura. */
+  reset(): void {
+    this.form.reset();
+    this.fieldErrors.set({});
+    this.statusCopyKey.set(null);
+    this.sent.set(false);
+    this.startedAt = Date.now();
+  }
 
   protected fieldId(name: string): string {
     return `${this.idPrefix()}-contact-${name}`;

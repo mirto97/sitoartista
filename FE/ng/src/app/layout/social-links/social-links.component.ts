@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { StringsService } from '../../strings/strings.service';
-import { SOCIAL_LINKS, SocialNetwork } from '../../../data/social-links';
+import { StringsService } from '../../core/strings/strings.service';
+import { SOCIAL_LINKS, SocialNetwork } from '../../data/social-links';
 
 /** Chiave in docs/copy-it.md dell'etichetta accessibile di ogni rete. */
 const LABEL_KEYS: Readonly<Record<SocialNetwork, string>> = {

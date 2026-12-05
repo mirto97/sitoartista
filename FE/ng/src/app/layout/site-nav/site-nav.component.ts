@@ -1,11 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { StringsService } from '../../strings/strings.service';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { StringsService } from '../../core/strings/strings.service';
+import { ContactDialogTriggerDirective } from '../contact-dialog/contact-dialog-trigger.directive';
 
 interface NavItem {
   readonly path: string;
   /** Chiave in docs/copy-it.md dell'etichetta. */
   readonly labelKey: string;
+  /** Apre il pannello contatti invece di navigare. */
+  readonly opensContactDialog?: boolean;
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
@@ -13,13 +18,13 @@ const NAV_ITEMS: readonly NavItem[] = [
   { path: '/i-miei-quadri', labelKey: 'nav.quadri' },
   { path: '/in-vendita', labelKey: 'nav.in_vendita' },
   { path: '/dimmi-il-tuo-quadro', labelKey: 'nav.dimmi' },
-  { path: '/contatti', labelKey: 'nav.contatti' },
+  { path: '/contatti', labelKey: 'nav.contatti', opensContactDialog: true },
   { path: '/accedi', labelKey: 'nav.accedi' },
 ];
 
 @Component({
   selector: 'app-site-nav',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, ContactDialogTriggerDirective],
   templateUrl: './site-nav.component.html',
   styleUrl: './site-nav.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +37,20 @@ export class SiteNavComponent {
   protected readonly items = NAV_ITEMS;
   protected readonly exactMatch = { exact: true };
   protected readonly isOpen = signal(false);
+
+  private readonly router = inject(Router);
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /** True se la pagina corrente è `path`: serve ai link senza `routerLink`. */
+  protected isCurrent(path: string): boolean {
+    return this.currentUrl().split(/[?#]/)[0] === path;
+  }
 
   protected toggle(): void {
     this.isOpen.update((open) => !open);
