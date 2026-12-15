@@ -1,4 +1,4 @@
-import { Artwork } from '../data/artwork.model';
+import { Artwork, ArtworkDimensions, ArtworkShape } from '../data/artwork.model';
 
 const dimensionFormat = new Intl.NumberFormat('it-IT', {
   maximumFractionDigits: 1,
@@ -53,4 +53,45 @@ export function metadataLine(
   }
 
   return parts.join(' · ');
+}
+
+const DEFAULT_ARTWORK_SIZE_CM = 60;
+
+export interface DisplayedArtworkSize {
+  readonly w: number;
+  readonly h: number;
+}
+
+/** Calcola le dimensioni espositive rispettando le proporzioni della fotografia. */
+export function displayedSize(
+  dimensions: Partial<ArtworkDimensions> | null | undefined,
+  aspect: number,
+  shape: ArtworkShape = 'rectangular',
+): DisplayedArtworkSize {
+  const width = Number(dimensions?.width);
+  const height = Number(dimensions?.height);
+
+  const hasDimensions = width > 0 && height > 0;
+
+  if (shape === 'round') {
+    const diameter = hasDimensions
+      ? Math.max(width, height)
+      : width > 0
+        ? width
+        : height > 0
+          ? height
+          : DEFAULT_ARTWORK_SIZE_CM;
+
+    return { w: diameter, h: diameter };
+  }
+
+  const longSide = hasDimensions
+    ? Math.max(width, height)
+    : DEFAULT_ARTWORK_SIZE_CM;
+
+  const ratio = aspect > 0 ? aspect : 1;
+
+  return ratio >= 1
+    ? { w: longSide, h: longSide / ratio }
+    : { w: longSide * ratio, h: longSide };
 }
