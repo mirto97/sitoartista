@@ -3,6 +3,7 @@ import {
   formatPrice,
   formatDimension,
   metadataLine,
+  displayedSize,
 } from './artwork-details';
 
 describe('formatPrice', () => {
@@ -82,5 +83,89 @@ describe('metadataLine', () => {
         dimensionsCm: { width: 0, height: 50 },
       }),
     ).toBe('2021');
+  });
+});
+
+describe('displayedSize', () => {
+  const artworks = [
+    ['battito', 15, 20, 1080, 807],
+    ['cagnolino', 20, 15, 1440, 1920],
+    ['quiete', 70, 60, 1671, 1970],
+    ['maiko', 70, 60, 1730, 2018],
+    ['neve', 40, 50, 2048, 1656],
+    ['musa', 80, 60, 1440, 974],
+    ['danzatrici', 100, 80, 1440, 1003],
+    ['parigi', 32, 38, 1637, 2048],
+    ['strada', 50, 70, 1612, 2015],
+  ] as const;
+
+  it.each(artworks)(
+    'mantiene proporzioni, orientamento e scala: %s',
+    (_, width, height, imageWidth, imageHeight) => {
+      const aspect = imageWidth / imageHeight;
+
+      const size = displayedSize({ width, height }, aspect);
+
+      expect(size.w / size.h).toBeCloseTo(aspect, 9);
+      expect(Math.max(size.w, size.h)).toBeCloseTo(
+        Math.max(width, height),
+        9,
+      );
+      expect(size.w >= size.h).toBe(imageWidth >= imageHeight);
+    },
+  );
+
+  it('utilizza il diametro dichiarato per un quadro tondo', () => {
+    expect(
+      displayedSize({ width: 50, height: 50 }, 1, 'round'),
+    ).toEqual({ w: 50, h: 50 });
+  });
+
+  it('utilizza la dimensione maggiore per un quadro tondo', () => {
+    expect(
+      displayedSize({ width: 40, height: 50 }, 1.3, 'round'),
+    ).toEqual({ w: 50, h: 50 });
+  });
+
+  it('gestisce un quadro tondo con la sola larghezza', () => {
+    expect(
+      displayedSize({ width: 50 }, 1, 'round'),
+    ).toEqual({ w: 50, h: 50 });
+  });
+
+  it('gestisce un quadro tondo con la sola altezza', () => {
+    expect(
+      displayedSize({ height: 50 }, 1, 'round'),
+    ).toEqual({ w: 50, h: 50 });
+  });
+
+  it('utilizza un diametro di 60 cm in assenza di dimensioni', () => {
+    expect(
+      displayedSize(null, 1.3, 'round'),
+    ).toEqual({ w: 60, h: 60 });
+  });
+
+  it('gestisce un quadro orizzontale senza dimensioni', () => {
+    expect(displayedSize(null, 2)).toEqual({ w: 60, h: 30 });
+  });
+
+  it('gestisce un quadro verticale senza dimensioni', () => {
+    expect(displayedSize(null, 0.5)).toEqual({ w: 30, h: 60 });
+  });
+
+  it('mantiene quadrata una fotografia quadrata', () => {
+    expect(
+      displayedSize({ width: 40, height: 30 }, 1),
+    ).toEqual({ w: 40, h: 40 });
+  });
+
+  it('gestisce proporzioni non valide', () => {
+    expect(displayedSize(null, 0)).toEqual({ w: 60, h: 60 });
+  });
+
+  it('mantiene le dimensioni quando coincidono con le proporzioni', () => {
+    expect(
+      displayedSize({ width: 24, height: 30 }, 0.8),
+    ).toEqual({ w: 24, h: 30 });
   });
 });

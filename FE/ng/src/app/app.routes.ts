@@ -15,7 +15,19 @@ export const routes: Routes = [
   { path: 'home', component: StubPageComponent, title: titleFrom('home.entra') },
   { path: 'ingresso', component: StubPageComponent, title: titleFrom('ingresso.titolo') },
   { path: 'i-miei-quadri', component: StubPageComponent, title: titleFrom('corridoio.titolo') },
-  { path: 'in-vendita', component: StubPageComponent, title: titleFrom('vendita.titolo') },
+  {
+    path: 'in-vendita',
+    loadComponent: () =>
+      import('./features/for-sale/for-sale-page.component').then(
+        (module) => module.ForSalePageComponent,
+      ),
+    title: titleFrom('vendita.titolo'),
+    data: {
+      layout: {
+        fullBleed: true,
+      },
+    },
+  },
   { path: 'dimmi-il-tuo-quadro', component: StubPageComponent, title: titleFrom('dimmi.titolo') },
   {
     path: 'contatti',

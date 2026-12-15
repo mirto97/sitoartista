@@ -32,7 +32,7 @@ export class ContactDialogComponent {
       const dialog = this.dialogRef().nativeElement;
       if (this.dialogService.isOpen()) {
         if (!dialog.open) {
-          // A ogni apertura il form riparte pulito: senza ricaricare la pagina, altrimenti resterebbe l'esito precedente
+          // Ripristina il form all'apertura, salvo invii ancora in corso.
           untracked(() => this.contactForm()?.reset());
           dialog.showModal();
         }

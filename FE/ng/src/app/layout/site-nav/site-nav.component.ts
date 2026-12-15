@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { IsActiveMatchOptions, NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { StringsService } from '../../core/strings/strings.service';
 import { ContactDialogTriggerDirective } from '../contact-dialog/contact-dialog-trigger.directive';
@@ -35,7 +35,13 @@ export class SiteNavComponent {
 
   protected readonly strings = inject(StringsService);
   protected readonly items = NAV_ITEMS;
-  protected readonly exactMatch = { exact: true };
+  // Identifica la pagina indipendentemente da parametri e frammenti.
+  protected readonly exactMatch: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  };
   protected readonly isOpen = signal(false);
 
   private readonly router = inject(Router);

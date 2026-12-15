@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable, of, Subject } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { ContactApiService, ContactResult, ContactSubmission } from '../../core/api/contact-api.service';
 import { ContactFormComponent } from './contact-form.component';
@@ -118,5 +118,100 @@ describe('ContactFormComponent', () => {
     expect(root.querySelector('form')).not.toBeNull();
     expect(root.querySelector<HTMLInputElement>('#test-contact-name')!.value).toBe('');
     expect(root.querySelector('.contact-form__success')).toBeNull();
+  });
+
+  it('mantiene lo stato del form durante un invio e impedisce invii multipli', async () => {
+    const { fixture, root, submit, fill, submitForm, text } = await setup();
+    const response = new Subject<ContactResult>();
+
+    submit.mockReturnValue(response.asObservable());
+
+    fillValid(fill);
+    await submitForm();
+
+    fixture.componentInstance.reset();
+    await fixture.whenStable();
+
+    expect(
+        root.querySelector<HTMLInputElement>('#test-contact-name')!.value,
+    ).toBe('Mario');
+
+    expect(
+        root.querySelector<HTMLButtonElement>('.contact-form__submit')!.disabled,
+    ).toBe(true);
+
+    await submitForm();
+
+    expect(submit).toHaveBeenCalledTimes(1);
+
+    response.next({ kind: 'success' });
+    response.complete();
+
+    await Promise.resolve();
+    await fixture.whenStable();
+
+    expect(text('.contact-form__success')).toBe(
+        'Grazie! Ho ricevuto il tuo messaggio e ti risponderò presto.',
+    );
+
+    fixture.componentInstance.reset();
+    await fixture.whenStable();
+
+    expect(
+        root.querySelector<HTMLInputElement>('#test-contact-name')!.value,
+    ).toBe('');
+
+    expect(root.querySelector('.contact-form__success')).toBeNull();
+    });
+
+    it('mantiene i dati e consente un nuovo invio dopo una richiesta fallita', async () => {
+    const { fixture, root, submit, fill, submitForm, text } = await setup();
+    const response = new Subject<ContactResult>();
+
+    submit.mockReturnValue(response.asObservable());
+
+    fillValid(fill);
+    await submitForm();
+
+    fixture.componentInstance.reset();
+
+    response.next({ kind: 'error' });
+    response.complete();
+
+    await Promise.resolve();
+    await fixture.whenStable();
+
+    expect(
+        root.querySelector<HTMLInputElement>('#test-contact-name')!.value,
+    ).toBe('Mario');
+
+    expect(
+        root.querySelector<HTMLButtonElement>('.contact-form__submit')!.disabled,
+    ).toBe(false);
+
+    expect(text('.contact-form__status')).toBe(
+        'Qualcosa non ha funzionato. Riprova tra qualche minuto.',
+    );
+
+    submit.mockReturnValue(of({ kind: 'success' }));
+
+    await submitForm();
+
+    expect(submit).toHaveBeenCalledTimes(2);
+    expect(root.querySelector('.contact-form__success')).not.toBeNull();
+  });
+
+  it('mostra un errore generico se il Worker rifiuta il campo page', async () => {
+    const { fill, submitForm, text } = await setup({
+      kind: 'invalid',
+      errors: { page: 'too_long' },
+    });
+
+    fillValid(fill);
+    await submitForm();
+
+    expect(text('.contact-form__status')).toBe(
+      'Qualcosa non ha funzionato. Riprova tra qualche minuto.',
+    );
   });
 });

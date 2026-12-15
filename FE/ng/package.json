@@ -5,7 +5,8 @@
     "ng": "ng",
     "generate:copy": "node scripts/generate-copy.mjs",
     "generate:artworks": "node scripts/generate-artworks.mjs",
-    "generate": "npm run generate:copy && npm run generate:artworks",
+    "generate:scenes": "tsx scripts/generate-scenes.mjs",
+    "generate": "npm run generate:copy && npm run generate:artworks && npm run generate:scenes",
     "prestart": "npm run generate",
     "start": "ng serve",
     "prebuild": "npm run generate",
@@ -36,6 +37,7 @@
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }

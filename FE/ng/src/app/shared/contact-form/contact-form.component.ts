@@ -64,8 +64,12 @@ export class ContactFormComponent {
   private readonly router = inject(Router);
   private startedAt = Date.now();
 
-  /** Riporta il form allo stato iniziale, come appena mostrato: il pannello lo usa a ogni apertura. */
+  /** Ripristina lo stato iniziale se non è in corso un invio. */
   reset(): void {
+    if (this.submitting()) {
+        return;
+    }
+
     this.form.reset();
     this.fieldErrors.set({});
     this.statusCopyKey.set(null);
@@ -90,6 +94,11 @@ export class ContactFormComponent {
     const { valid, errors } = validateContact({ name, email, message, page });
     if (!valid) {
       this.fieldErrors.set(pickErrors(errors));
+
+      if (errors.page) {
+        this.statusCopyKey.set('contact.error');
+      }
+
       return;
     }
 
@@ -108,6 +117,11 @@ export class ContactFormComponent {
         break;
       case 'invalid':
         this.fieldErrors.set(result.errors);
+
+        if (result.errors.page) {
+          this.statusCopyKey.set('contact.error');
+        }
+
         break;
       case 'rate_limited':
         this.statusCopyKey.set('contact.error_rate');

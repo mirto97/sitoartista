@@ -1,3 +1,4 @@
 *.zip
 *.generated.ts
 /public/generated/artworks/
+/public/generated/scenes/
