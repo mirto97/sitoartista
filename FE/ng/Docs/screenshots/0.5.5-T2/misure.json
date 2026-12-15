@@ -1,0 +1,292 @@
+{
+ "1920x1080": {
+  "aperta_al_cover": {
+   "inquadro": true,
+   "chipClass": true,
+   "chipVisibile": true,
+   "testoVisibile": false,
+   "biancoVisibile": false,
+   "slider": 0.5,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 1
+   },
+   "avvisoBox": [
+    901,
+    653,
+    1022,
+    677
+   ],
+   "canvasBox": [
+    817,
+    439,
+    1106,
+    646
+   ]
+  },
+  "tutta_la_foto": {
+   "inquadro": true,
+   "chipClass": true,
+   "chipVisibile": true,
+   "testoVisibile": false,
+   "biancoVisibile": true,
+   "slider": 0,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 0.35
+   },
+   "avvisoBox": [
+    901,
+    653,
+    1022,
+    677
+   ],
+   "canvasBox": [
+    817,
+    439,
+    1106,
+    646
+   ]
+  },
+  "dopo_rimetti_al_centro": {
+   "inquadro": true,
+   "chipClass": true,
+   "chipVisibile": true,
+   "testoVisibile": false,
+   "biancoVisibile": false,
+   "slider": 0.5,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 1
+   },
+   "avvisoBox": [
+    901,
+    653,
+    1022,
+    677
+   ],
+   "canvasBox": [
+    817,
+    439,
+    1106,
+    646
+   ]
+  },
+  "dopo_va_bene": {
+   "inquadro": false,
+   "chipClass": false,
+   "chipVisibile": false,
+   "testoVisibile": true,
+   "biancoVisibile": true,
+   "slider": null,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 0.5326
+   },
+   "avvisoBox": [
+    799,
+    584,
+    1124,
+    644
+   ],
+   "canvasBox": null
+  },
+  "pixel_margine_alto": [
+   241,
+   235,
+   224
+  ],
+  "pixel_margine_basso": [
+   241,
+   235,
+   224
+  ],
+  "pixel_centro": [
+   218,
+   212,
+   200
+  ],
+  "miniature_q4": [
+   {
+    "w": 256,
+    "h": 183,
+    "angolo": [
+     241,
+     235,
+     224
+    ]
+   },
+   {
+    "w": 256,
+    "h": 183,
+    "angolo": [
+     241,
+     235,
+     224
+    ]
+   },
+   {
+    "w": 256,
+    "h": 183,
+    "angolo": [
+     241,
+     235,
+     224
+    ]
+   }
+  ],
+  "q5_scelte": [
+   "Per me",
+   "È un regalo"
+  ]
+ },
+ "390x844": {
+  "aperta_al_cover": {
+   "inquadro": true,
+   "chipClass": true,
+   "chipVisibile": true,
+   "testoVisibile": false,
+   "biancoVisibile": false,
+   "slider": 0.5,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 1
+   },
+   "avvisoBox": [
+    256,
+    534,
+    377,
+    558
+   ],
+   "canvasBox": [
+    101,
+    127,
+    290,
+    262
+   ]
+  },
+  "tutta_la_foto": {
+   "inquadro": true,
+   "chipClass": true,
+   "chipVisibile": true,
+   "testoVisibile": false,
+   "biancoVisibile": true,
+   "slider": 0,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 0.35
+   },
+   "avvisoBox": [
+    256,
+    737,
+    377,
+    761
+   ],
+   "canvasBox": [
+    101,
+    330,
+    290,
+    465
+   ]
+  },
+  "dopo_rimetti_al_centro": {
+   "inquadro": true,
+   "chipClass": true,
+   "chipVisibile": true,
+   "testoVisibile": false,
+   "biancoVisibile": false,
+   "slider": 0.5,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 1
+   },
+   "avvisoBox": [
+    256,
+    352,
+    377,
+    376
+   ],
+   "canvasBox": [
+    101,
+    -55,
+    290,
+    80
+   ]
+  },
+  "dopo_va_bene": {
+   "inquadro": false,
+   "chipClass": false,
+   "chipVisibile": false,
+   "testoVisibile": true,
+   "biancoVisibile": true,
+   "slider": null,
+   "inq": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "scala": 0.5326
+   },
+   "avvisoBox": [
+    13,
+    423,
+    377,
+    467
+   ],
+   "canvasBox": null
+  },
+  "pixel_margine_alto": [
+   241,
+   235,
+   224
+  ],
+  "pixel_margine_basso": [
+   241,
+   235,
+   224
+  ],
+  "pixel_centro": [
+   218,
+   212,
+   200
+  ],
+  "miniature_q4": [
+   {
+    "w": 256,
+    "h": 183,
+    "angolo": [
+     241,
+     235,
+     224
+    ]
+   },
+   {
+    "w": 256,
+    "h": 183,
+    "angolo": [
+     241,
+     235,
+     224
+    ]
+   },
+   {
+    "w": 256,
+    "h": 183,
+    "angolo": [
+     241,
+     235,
+     224
+    ]
+   }
+  ],
+  "q5_scelte": [
+   "Per me",
+   "È un regalo"
+  ]
+ }
+}

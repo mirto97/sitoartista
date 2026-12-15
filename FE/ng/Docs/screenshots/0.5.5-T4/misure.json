@@ -1,0 +1,122 @@
+{
+ "desktop": {
+  "popup_hidden_after_7s": true,
+  "scale_start": 1.0,
+  "scale_300ms": 1.4479,
+  "scale_end": 1.8,
+  "zk": "1.8000",
+  "card_h_end": 243,
+  "errors": []
+ },
+ "land844": {
+  "popup_hidden_after_7s": true,
+  "scale_start": 1.0,
+  "scale_300ms": 1.4478,
+  "scale_end": 1.8,
+  "zk": "1.8000",
+  "fine_note": [
+   [
+    "Torna indietro e cambia qualcosa per il ",
+    265,
+    324,
+    59,
+    390,
+    334
+   ],
+   [
+    "Se salvi ed esci, lascio il tuo quadro s",
+    265,
+    324,
+    59,
+    390,
+    334
+   ],
+   [
+    "Mandami il quadro e ti risponder\u00f2 il pri",
+    265,
+    324,
+    59,
+    390,
+    334
+   ]
+  ],
+  "fine_buttons": [
+   [
+    "Cambia qualcosa",
+    217,
+    257,
+    390
+   ],
+   [
+    "Salva ed esci",
+    217,
+    257,
+    390
+   ],
+   [
+    "Mandami il quadro",
+    217,
+    257,
+    390
+   ]
+  ],
+  "card_h": 200,
+  "scroll_h": 724,
+  "errors": []
+ },
+ "land740": {
+  "popup_hidden_after_7s": true,
+  "scale_300ms": 1.4478,
+  "scale_end": 1.8,
+  "zk": "1.8000",
+  "fine_note": [
+   [
+    "Torna indietro e cambia qualcosa per il ",
+    234,
+    293,
+    59,
+    360,
+    315
+   ],
+   [
+    "Se salvi ed esci, lascio il tuo quadro s",
+    234,
+    293,
+    59,
+    360,
+    315
+   ],
+   [
+    "Mandami il quadro e ti risponder\u00f2 il pri",
+    234,
+    293,
+    59,
+    360,
+    315
+   ]
+  ],
+  "fine_buttons": [
+   [
+    "Cambia qualcosa",
+    186,
+    226,
+    360
+   ],
+   [
+    "Salva ed esci",
+    186,
+    226,
+    360
+   ],
+   [
+    "Mandami il quadro",
+    186,
+    226,
+    360
+   ]
+  ],
+  "card_h": 200,
+  "scroll_h": 675,
+  "errors": []
+ }
+}

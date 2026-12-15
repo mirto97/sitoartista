@@ -1,0 +1,11 @@
+# ADR-012 · Painting photos: one upload, originals in a release archive
+
+- **Status:** Accepted (PO, 2026-10-29) — decision log D176. Implemented in 0.5.6-T4 (#96).
+- **Context:** Ilaria wants to upload one photo per painting (about 4 MB, good enough for the zoom). "I miei quadri" needs only a light copy (under 1 MB, D81); "I miei quadri in vendita" needs the best photo for the zoom (D85, D139). Until now the zoom photo was a second upload (`-HQ`) and was deleted when a painting left sale (D87). About 100 paintings are expected (D79 said 200+). A shallow clone of `dev` is already about 211 MiB packed; ADR-008 warns at 1 GB, and every replaced file stays in Git history.
+- **Decision:** the photo as received (rotation applied, metadata removed, long side at most 6000 px, at most 25 MiB) is stored as an asset of one GitHub Release of this private repository, named `archivio-foto`, one file per painting slug; a new photo for the same painting replaces its asset. The upload Action (and from 0.7 the artist area) writes and reads it with the repository's own token. The site and the repository keep only `originale.jpg` under 1 MB; a painting for sale gets `alta-qualita.*` built from the archived photo during the upload run, and again whenever it goes back on sale; leaving sale removes only the site's copy. An `-HQ` upload replaces the archived photo.
+- **Why:** free, no new account, private like the repository, outside Git history and the clone, files up to 2 GiB.
+- **Alternatives considered:** Git (history grows with every photo, ADR-008); Git LFS (quota and CI downloads, rejected in ADR-008); Supabase Storage (free 1 GB, but ties paintings to the database project and its pause risk); Cloudflare R2 (free tier, but needs billing on the account).
+- **Consequences:** the archive is a single point for originals: a monthly backup is a follow-up for the backups Action. Deleting the release deletes the originals; only the PO may do it.
+- **Safeguards:** `npm run check:sizes` keeps failing on an `alta-qualita.*` for a painting not for sale. The upload pull request lists, per painting, whether its photo was archived and its long side.
+
+Amended by D194 (uploads branch arrivi, 0.5.6-T5) and D196 (zoom photo at most 15 MiB; the archive keeps up to 25 MiB).

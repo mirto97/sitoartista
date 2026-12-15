@@ -1,0 +1,269 @@
+{
+  "scatti": {
+    "1440x900": {
+      "rettangolo": {
+        "cx": 0.6093023255813954,
+        "cy": 0.49999999999999994,
+        "scala": 1.6
+      },
+      "errori_console_rettangolo": [],
+      "tondo": {
+        "cx": 0.3199096030624746,
+        "cy": 0.5,
+        "scala": 1.4
+      },
+      "errori_console_tondo": []
+    },
+    "390x844": {
+      "rettangolo": {
+        "cx": 0.6093023255813954,
+        "cy": 0.49999999999999994,
+        "scala": 1.6
+      },
+      "errori_console_rettangolo": [],
+      "tondo": {
+        "cx": 0.29328165374676995,
+        "cy": 0.5,
+        "scala": 1.4
+      },
+      "errori_console_tondo": []
+    }
+  },
+  "flusso": {
+    "apre_dopo_il_caricamento": {
+      "classe": true,
+      "visibile": true,
+      "stato": "vuoto",
+      "cursore": "grab",
+      "touchAction": "none"
+    },
+    "parte_predefinita": {
+      "cx": 0.5,
+      "cy": 0.5,
+      "scala": 1
+    },
+    "avanti_abilitato_durante": true,
+    "controlli": [
+      "Trascina la foto e ingrandiscila per scegliere che cosa dipingere.",
+      "Ingrandisci",
+      "Rimetti al centro",
+      "Va bene così"
+    ],
+    "fuoco_sul_canvas": true,
+    "trascinamento": {
+      "prima": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "scala": 1
+      },
+      "dopo": {
+        "cx": 0.627906976744186,
+        "cy": 0.5,
+        "scala": 1
+      },
+      "cambia": true,
+      "verso_destra_sposta_la_finestra_a_sinistra": true
+    },
+    "rotella": {
+      "dopo": {
+        "cx": 0.6271452140109102,
+        "cy": 0.4954502013723767,
+        "scala": 1.8221188003905089
+      },
+      "cambia": true
+    },
+    "pinch_emulato": {
+      "dopo": {
+        "cx": 0.6271452140109096,
+        "cy": 0.49545020137237666,
+        "scala": 4
+      },
+      "cambia": true
+    },
+    "cursore": {
+      "dopo": {
+        "cx": 0.6271452140109095,
+        "cy": 0.49545020137237666,
+        "scala": 2.5
+      },
+      "scala_2_5": true
+    },
+    "tastiera": {
+      "freccia_sposta": true,
+      "shift_sposta_di_piu": true,
+      "piu_ingrandisce": true,
+      "meno_riduce": true
+    },
+    "cursore_segue_la_tastiera": true,
+    "zero_rimette_al_centro": true,
+    "pulsante_rimetti_al_centro": true,
+    "dopo_conferma": {
+      "stato": "pronto",
+      "canvas_nascosto": true,
+      "pulsante_cambia": true
+    },
+    "riapre_con_cambia_inquadratura": true,
+    "schizzo_inquadrato_diverso": true,
+    "risposte_hanno_inquadratura": {
+      "cx": 0.6279,
+      "cy": 0.5,
+      "scala": 1.8
+    },
+    "risposte_arrotondate_4_decimali": true,
+    "risposte_uguali_al_framing": true,
+    "miniature_q4": {
+      "quante": 3,
+      "cambiano_con_la_forma": true,
+      "inquadrate_diverse_dal_centro": true
+    },
+    "cambia_inquadratura_ricompare_a_una_visita_successiva": true,
+    "forma_cambiata": {
+      "prima": {
+        "cx": 0.627906976744186,
+        "cy": 0.5,
+        "scala": 1.8
+      },
+      "dopo": {
+        "cx": 0.627906976744186,
+        "cy": 0.5,
+        "scala": 1.8
+      },
+      "scala_tenuta": true,
+      "finestra_dentro_la_foto": true
+    },
+    "forma_tondo": {
+      "dopo": {
+        "cx": 0.627906976744186,
+        "cy": 0.5,
+        "scala": 1.8
+      },
+      "finestra_dentro_la_foto": true
+    },
+    "bordo_e_poi_finestra_piu_larga": {
+      "prima": {
+        "cx": 0.19933554817275748,
+        "cy": 0.5,
+        "scala": 1
+      },
+      "dopo": {
+        "cx": 0.3906976744186046,
+        "cy": 0.5,
+        "scala": 1
+      },
+      "spostata_dentro": true,
+      "scala_tenuta": true,
+      "finestra_dentro_la_foto": true
+    },
+    "cambia_foto": {
+      "inquadratura": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "scala": 1
+      },
+      "reimposta": true,
+      "apre": true
+    },
+    "avanti_conferma": {
+      "passo": "q3",
+      "canvas_nascosto": true
+    },
+    "errori_console": [],
+    "invio_simulato": {
+      "inquadratura_inviata": {
+        "cx": 0.6279,
+        "cy": 0.5,
+        "scala": 1.8
+      },
+      "uguale_a_getRisposte": true,
+      "foto_intera_allegata": true
+    },
+    "errori_console_giro_completo": []
+  },
+  "telefono": {
+    "canvas_prima_della_foto": "none",
+    "canvas_box": {
+      "x": 60.921875,
+      "y": 248.546875,
+      "width": 270,
+      "height": 216
+    },
+    "swipe_sul_canvas": {
+      "scrollY_prima": 0,
+      "scrollY_dopo": 0,
+      "pagina_ferma": true,
+      "foto_mossa": true,
+      "prima": {
+        "cx": 0.5,
+        "cy": 0.5,
+        "scala": 1
+      },
+      "dopo": {
+        "cx": 0.6033591731266148,
+        "cy": 0.5,
+        "scala": 1
+      }
+    },
+    "swipe_nella_card": {
+      "scrollY_prima": 0,
+      "scrollY_dopo": 235,
+      "pagina_scorre": true
+    },
+    "dopo_conferma": {
+      "canvas": "none",
+      "touch_action_nel_resto": "auto"
+    },
+    "errori_console": []
+  },
+  "tastiera": {
+    "dopo_il_caricamento": {
+      "tag": "CANVAS",
+      "area": "Inquadratura della foto: usa le frecce per spostarla, + e − per ingrandirla.",
+      "focusVisible": false,
+      "outline": "none 3px"
+    },
+    "tab_fino_al_canvas": {
+      "passi": 18,
+      "tag": "CANVAS",
+      "area": "Inquadratura della foto: usa le frecce per spostarla, + e − per ingrandirla.",
+      "focusVisible": true,
+      "outline": "solid 3px"
+    },
+    "dopo_i_tasti": {
+      "cx": 0.5297674418604652,
+      "cy": 0.5,
+      "scala": 1.2544000000000002
+    },
+    "tab_dopo_il_canvas": [
+      "range:",
+      "button:Rimetti al centro",
+      "button:Va bene così"
+    ],
+    "dopo_enter_su_va_bene_cosi": {
+      "stato_framing": false,
+      "fuoco": "Cambia inquadratura"
+    },
+    "riapre_con_enter": {
+      "stato_framing": true,
+      "fuoco_sul_canvas": true
+    },
+    "errori_console": []
+  },
+  "axe": {
+    "1440x900": {
+      "aperta-rettangolo": [],
+      "aperta-tondo": [],
+      "chiusa": []
+    },
+    "390x844": {
+      "aperta-rettangolo": [],
+      "aperta-tondo": [],
+      "chiusa": []
+    }
+  },
+  "ridotto": {
+    "transizione_del_canvas": "1e-05s",
+    "trascinamento_funziona": true,
+    "sketch_pronto": "pronto",
+    "errori_console": []
+  }
+}

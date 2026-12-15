@@ -1,0 +1,172 @@
+{
+  "shots": {
+    "1440x900": {
+      "q2_avanti_senza_foto_disabilitato": true,
+      "chip_non_copre_la_tela": true,
+      "avviso_aperto_visibile": true,
+      "avviso_richiuso": true,
+      "q4_miniature": 4,
+      "q7_avanti_senza_data_disabilitato": true,
+      "q7_data_min": "2026-11-03",
+      "q8_entro_comune": "CAP 06100 · Perugia",
+      "q8_nondisponibile_opzioni": [
+        "Spedizione in Italia",
+        "Vengo a ritirarlo io",
+        "Chiedi la consegna a mano\nAdesso non riesco a verificare la distanza: se la vuoi, chiedimela e ti farò sapere."
+      ],
+      "q8_avanti_dopo_scelta": true,
+      "q8_estero_opzioni": 0,
+      "q8_estero_avanti": true,
+      "risposte": {
+        "forma": "orizzontale",
+        "misura": "piccola",
+        "foto": true,
+        "soggetto": "animale",
+        "tecnica": "olio",
+        "perChi": "regalo",
+        "occasione": "Compleanno",
+        "dove": "soggiorno",
+        "quando": "data",
+        "data": "2027-03-01",
+        "cap": "06100",
+        "comune": "Perugia",
+        "consegna": "mano",
+        "estero": false,
+        "altro": "Il mio gatto si chiama Briciola."
+      },
+      "indietro_a_q9": "q9",
+      "indietro_fase": "8",
+      "errori_console": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 501 (Unsupported method ('POST'))"
+      ]
+    },
+    "390x844": {
+      "q2_avanti_senza_foto_disabilitato": true,
+      "chip_non_copre_la_tela": true,
+      "avviso_aperto_visibile": true,
+      "avviso_richiuso": true,
+      "q4_miniature": 4,
+      "q7_avanti_senza_data_disabilitato": true,
+      "q7_data_min": "2026-11-03",
+      "q8_entro_comune": "CAP 06100 · Perugia",
+      "q8_nondisponibile_opzioni": [
+        "Spedizione in Italia",
+        "Vengo a ritirarlo io",
+        "Chiedi la consegna a mano\nAdesso non riesco a verificare la distanza: se la vuoi, chiedimela e ti farò sapere."
+      ],
+      "q8_avanti_dopo_scelta": true,
+      "q8_estero_opzioni": 0,
+      "q8_estero_avanti": true,
+      "risposte": {
+        "forma": "orizzontale",
+        "misura": "piccola",
+        "foto": true,
+        "soggetto": "animale",
+        "tecnica": "olio",
+        "perChi": "regalo",
+        "occasione": "Compleanno",
+        "dove": "soggiorno",
+        "quando": "data",
+        "data": "2027-03-01",
+        "cap": "06100",
+        "comune": "Perugia",
+        "consegna": "mano",
+        "estero": false,
+        "altro": "Il mio gatto si chiama Briciola."
+      },
+      "indietro_a_q9": "q9",
+      "indietro_fase": "8",
+      "errori_console": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 501 (Unsupported method ('POST'))"
+      ]
+    }
+  },
+  "rete": {
+    "1440x900": {
+      "richieste_dopo_il_caricamento_della_foto": [
+        "GET /_astro/dipinto-worker-BxxO3ktT.js (script)",
+        "POST /api/consegna (fetch)"
+      ]
+    },
+    "390x844": {
+      "richieste_dopo_il_caricamento_della_foto": [
+        "GET /_astro/dipinto-worker-BxxO3ktT.js (script)",
+        "POST /api/consegna (fetch)"
+      ]
+    }
+  },
+  "tempi": {
+    "1440x900": {
+      "cpu_throttling": 4,
+      "q4_miniature_ms_dal_clic_a_tutte_e_quattro": 978,
+      "performance_measure_ms": [
+        663
+      ]
+    },
+    "390x844": {
+      "cpu_throttling": 4,
+      "q4_miniature_ms_dal_clic_a_tutte_e_quattro": 975,
+      "performance_measure_ms": [
+        664
+      ]
+    }
+  },
+  "axe": {
+    "1440x900": {
+      "scelta": [],
+      "q1": [],
+      "q2-senza-foto": [],
+      "q2": [],
+      "q3": [],
+      "q4": [],
+      "q5": [],
+      "q5-regalo": [],
+      "q7-data": [],
+      "q8-oltre": [],
+      "fine": []
+    },
+    "390x844": {
+      "scelta": [],
+      "q1": [],
+      "q2-senza-foto": [],
+      "q2": [],
+      "q3": [],
+      "q4": [],
+      "q5": [],
+      "q5-regalo": [],
+      "q7-data": [],
+      "q8-oltre": [],
+      "fine": []
+    }
+  },
+  "tastiera": {
+    "1440x900": {
+      "dopo_continua": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Che tela immagini?"
+      },
+      "dopo_q1_con_la_sola_tastiera": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Carica la foto da cui dipingerò il tuo q"
+      },
+      "passo": "q2"
+    },
+    "390x844": {
+      "dopo_continua": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Che tela immagini?"
+      },
+      "dopo_q1_con_la_sola_tastiera": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Carica la foto da cui dipingerò il tuo q"
+      },
+      "passo": "q2"
+    }
+  }
+}

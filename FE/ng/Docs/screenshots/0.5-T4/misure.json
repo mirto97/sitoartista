@@ -1,0 +1,615 @@
+{
+  "rete": {
+    "1440x900": {
+      "prima_di_Tieniti": [
+        "POST /api/consegna"
+      ],
+      "con_il_form_aperto_e_compilato": [
+        "POST /api/consegna"
+      ],
+      "dopo_l_invio": [
+        "POST /api/commissione"
+      ]
+    },
+    "390x844": {
+      "prima_di_Tieniti": [
+        "POST /api/consegna"
+      ],
+      "con_il_form_aperto_e_compilato": [
+        "POST /api/consegna"
+      ],
+      "dopo_l_invio": [
+        "POST /api/commissione"
+      ]
+    }
+  },
+  "tastiera": {
+    "1440x900": {
+      "fine_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Ecco il tuo quadro!"
+      },
+      "tab1": {
+        "tag": "BUTTON",
+        "classe": "card__bottone",
+        "testo": "Indietro"
+      },
+      "tab2": {
+        "tag": "BUTTON",
+        "classe": "card__bottone card__bottone--primario",
+        "testo": "Tieniti il quadro"
+      },
+      "dopo_enter_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Mandami la tua richiesta"
+      },
+      "campo1": "name",
+      "campo2": "email",
+      "dopo_email_tab": {
+        "tag": "BUTTON",
+        "classe": "card__bottone",
+        "testo": "Indietro"
+      },
+      "poi_tab": {
+        "tag": "BUTTON",
+        "classe": "card__bottone card__bottone--primario",
+        "testo": "Invia la richiesta"
+      },
+      "dopo_invio_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email."
+      },
+      "invio_con_tastiera_richieste": 1,
+      "indietro_raggiunto": {
+        "tag": "BUTTON",
+        "classe": "card__bottone",
+        "testo": "Indietro"
+      },
+      "indietro_dopo_enter_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Ecco il tuo quadro!"
+      },
+      "enter_nel_campo_invia": true
+    },
+    "390x844": {
+      "fine_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Ecco il tuo quadro!"
+      },
+      "tab1": {
+        "tag": "BUTTON",
+        "classe": "card__bottone",
+        "testo": "Indietro"
+      },
+      "tab2": {
+        "tag": "BUTTON",
+        "classe": "card__bottone card__bottone--primario",
+        "testo": "Tieniti il quadro"
+      },
+      "dopo_enter_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Mandami la tua richiesta"
+      },
+      "campo1": "name",
+      "campo2": "email",
+      "dopo_email_tab": {
+        "tag": "BUTTON",
+        "classe": "card__bottone",
+        "testo": "Indietro"
+      },
+      "poi_tab": {
+        "tag": "BUTTON",
+        "classe": "card__bottone card__bottone--primario",
+        "testo": "Invia la richiesta"
+      },
+      "dopo_invio_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email."
+      },
+      "invio_con_tastiera_richieste": 1,
+      "indietro_raggiunto": {
+        "tag": "BUTTON",
+        "classe": "card__bottone",
+        "testo": "Indietro"
+      },
+      "indietro_dopo_enter_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Ecco il tuo quadro!"
+      },
+      "enter_nel_campo_invia": true
+    }
+  },
+  "axe": {
+    "1440x900": {
+      "fine": [],
+      "form": [],
+      "form-con-errori": [],
+      "form-errore-invio": [],
+      "inviato": []
+    },
+    "390x844": {
+      "fine": [],
+      "form": [],
+      "form-con-errori": [],
+      "form-errore-invio": [],
+      "inviato": []
+    },
+    "360x740": {
+      "fine": [],
+      "form": [],
+      "form-con-errori": [],
+      "form-errore-invio": [],
+      "inviato": []
+    }
+  },
+  "flusso": {
+    "1440x900": {
+      "fine_bottoni": [
+        "Indietro",
+        "Tieniti il quadro"
+      ],
+      "form_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Mandami la tua richiesta"
+      },
+      "form_titolo": "Mandami la tua richiesta",
+      "form_privacy": "Userò la tua foto e i tuoi dati solo per rispondere a questa richiesta.",
+      "form_campi_visibili": [
+        "name",
+        "email",
+        "website"
+      ],
+      "rete_prima_dell_invio": [
+        "POST /api/consegna"
+      ],
+      "indietro_torna_alla_fine": "Ecco il tuo quadro!",
+      "errori_di_campo": [
+        "Campo obbligatorio",
+        "Inserisci un indirizzo email valido"
+      ],
+      "errori_di_campo_inviate": 0,
+      "errore_email_solo": [
+        "Inserisci un indirizzo email valido"
+      ],
+      "errore_email_focus": "email",
+      "fallimenti": {
+        "400-dati": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "400-foto": {
+          "testo_ok": true,
+          "testo": "Non riesco a preparare la tua foto. Torna alla domanda 2 e prova con un'altra.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "429": {
+          "testo_ok": true,
+          "testo": "Hai già mandato qualche richiesta: riprova tra qualche minuto.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "503": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "rete": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        }
+      },
+      "richieste_dopo_i_fallimenti": 5,
+      "invio_in_corso": {
+        "testo": "Invio in corso…",
+        "disabilitato": true
+      },
+      "invio_aria_busy": "true",
+      "ok_titolo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email.",
+      "ok_testo_ok": true,
+      "ok_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email."
+      },
+      "richiesta": {
+        "metodo": "POST",
+        "tipo": "multipart/form-data",
+        "chiavi_dati": [
+          "email",
+          "name",
+          "risposte",
+          "started_at",
+          "website"
+        ],
+        "name": "Test PM",
+        "email": "test.pm@example.com",
+        "website": "",
+        "started_at_ok": true,
+        "risposte": {
+          "forma": "orizzontale",
+          "misura": "piccola",
+          "tecnica": "olio",
+          "perChi": "regalo",
+          "occasione": "Compleanno",
+          "dove": "soggiorno",
+          "quando": "data",
+          "data": "2030-03-01",
+          "cap": "01100",
+          "consegna": "spedizione",
+          "estero": false,
+          "altro": "Il mio gatto si chiama Briciola."
+        },
+        "foto": {
+          "bytes": 846323,
+          "height": 1674,
+          "width": 3000,
+          "exif": false,
+          "xmp": false,
+          "markers": [
+            "FFC0",
+            "FFC4",
+            "FFDB",
+            "FFE0",
+            "FFE2"
+          ]
+        },
+        "foto_mime": "image/jpeg"
+      },
+      "errori_della_pagina": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "390x844": {
+      "fine_bottoni": [
+        "Indietro",
+        "Tieniti il quadro"
+      ],
+      "form_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Mandami la tua richiesta"
+      },
+      "form_titolo": "Mandami la tua richiesta",
+      "form_privacy": "Userò la tua foto e i tuoi dati solo per rispondere a questa richiesta.",
+      "form_campi_visibili": [
+        "name",
+        "email",
+        "website"
+      ],
+      "rete_prima_dell_invio": [
+        "POST /api/consegna"
+      ],
+      "indietro_torna_alla_fine": "Ecco il tuo quadro!",
+      "errori_di_campo": [
+        "Campo obbligatorio",
+        "Inserisci un indirizzo email valido"
+      ],
+      "errori_di_campo_inviate": 0,
+      "errore_email_solo": [
+        "Inserisci un indirizzo email valido"
+      ],
+      "errore_email_focus": "email",
+      "fallimenti": {
+        "400-dati": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "400-foto": {
+          "testo_ok": true,
+          "testo": "Non riesco a preparare la tua foto. Torna alla domanda 2 e prova con un'altra.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "429": {
+          "testo_ok": true,
+          "testo": "Hai già mandato qualche richiesta: riprova tra qualche minuto.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "503": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "rete": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        }
+      },
+      "richieste_dopo_i_fallimenti": 5,
+      "invio_in_corso": {
+        "testo": "Invio in corso…",
+        "disabilitato": true
+      },
+      "invio_aria_busy": "true",
+      "ok_titolo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email.",
+      "ok_testo_ok": true,
+      "ok_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email."
+      },
+      "richiesta": {
+        "metodo": "POST",
+        "tipo": "multipart/form-data",
+        "chiavi_dati": [
+          "email",
+          "name",
+          "risposte",
+          "started_at",
+          "website"
+        ],
+        "name": "Test PM",
+        "email": "test.pm@example.com",
+        "website": "",
+        "started_at_ok": true,
+        "risposte": {
+          "forma": "verticale",
+          "misura": "grande",
+          "tecnica": "olio",
+          "perChi": "regalo",
+          "occasione": "Compleanno",
+          "dove": "soggiorno",
+          "quando": "data",
+          "data": "2030-03-01",
+          "cap": "01100",
+          "consegna": "spedizione",
+          "estero": false,
+          "altro": "Il mio gatto si chiama Briciola."
+        },
+        "foto": {
+          "bytes": 846323,
+          "height": 1674,
+          "width": 3000,
+          "exif": false,
+          "xmp": false,
+          "markers": [
+            "FFC0",
+            "FFC4",
+            "FFDB",
+            "FFE0",
+            "FFE2"
+          ]
+        },
+        "foto_mime": "image/jpeg"
+      },
+      "errori_della_pagina": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "360x740": {
+      "fine_bottoni": [
+        "Indietro",
+        "Tieniti il quadro"
+      ],
+      "form_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Mandami la tua richiesta"
+      },
+      "form_titolo": "Mandami la tua richiesta",
+      "form_privacy": "Userò la tua foto e i tuoi dati solo per rispondere a questa richiesta.",
+      "form_campi_visibili": [
+        "name",
+        "email",
+        "website"
+      ],
+      "rete_prima_dell_invio": [
+        "POST /api/consegna"
+      ],
+      "indietro_torna_alla_fine": "Ecco il tuo quadro!",
+      "errori_di_campo": [
+        "Campo obbligatorio",
+        "Inserisci un indirizzo email valido"
+      ],
+      "errori_di_campo_inviate": 0,
+      "errore_email_solo": [
+        "Inserisci un indirizzo email valido"
+      ],
+      "errore_email_focus": "email",
+      "fallimenti": {
+        "400-dati": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "400-foto": {
+          "testo_ok": true,
+          "testo": "Non riesco a preparare la tua foto. Torna alla domanda 2 e prova con un'altra.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "429": {
+          "testo_ok": true,
+          "testo": "Hai già mandato qualche richiesta: riprova tra qualche minuto.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "503": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        },
+        "rete": {
+          "testo_ok": true,
+          "testo": "Non sono riuscita a ricevere la richiesta. Riprova tra poco.",
+          "form_tenuto": true,
+          "bottone": {
+            "testo": "Invia la richiesta",
+            "disabilitato": false
+          }
+        }
+      },
+      "richieste_dopo_i_fallimenti": 5,
+      "invio_in_corso": {
+        "testo": "Invio in corso…",
+        "disabilitato": true
+      },
+      "invio_aria_busy": "true",
+      "ok_titolo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email.",
+      "ok_testo_ok": true,
+      "ok_focus": {
+        "tag": "H2",
+        "classe": "card__titolo",
+        "testo": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email."
+      },
+      "richiesta": {
+        "metodo": "POST",
+        "tipo": "multipart/form-data",
+        "chiavi_dati": [
+          "email",
+          "name",
+          "risposte",
+          "started_at",
+          "website"
+        ],
+        "name": "Test PM",
+        "email": "test.pm@example.com",
+        "website": "",
+        "started_at_ok": true,
+        "risposte": {
+          "forma": "verticale",
+          "misura": "grande",
+          "tecnica": "olio",
+          "perChi": "regalo",
+          "occasione": "Compleanno",
+          "dove": "soggiorno",
+          "quando": "data",
+          "data": "2030-03-01",
+          "cap": "01100",
+          "consegna": "spedizione",
+          "estero": false,
+          "altro": "Il mio gatto si chiama Briciola."
+        },
+        "foto": {
+          "bytes": 846323,
+          "height": 1674,
+          "width": 3000,
+          "exif": false,
+          "xmp": false,
+          "markers": [
+            "FFC0",
+            "FFC4",
+            "FFDB",
+            "FFE0",
+            "FFE2"
+          ]
+        },
+        "foto_mime": "image/jpeg"
+      },
+      "errori_della_pagina": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 429 (Too Many Requests)",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: net::ERR_FAILED"
+      ]
+    }
+  },
+  "foto": {
+    "originale": {
+      "bytes": 11651963,
+      "height": 3000,
+      "width": 4000,
+      "exif": true,
+      "xmp": false,
+      "markers": [
+        "FFC0",
+        "FFC4",
+        "FFDB",
+        "FFE0",
+        "FFE1"
+      ]
+    },
+    "uscita": {
+      "bytes": 2597355,
+      "height": 2400,
+      "width": 1800,
+      "exif": false,
+      "xmp": false,
+      "markers": [
+        "FFC0",
+        "FFC4",
+        "FFDB",
+        "FFE0",
+        "FFE2"
+      ]
+    },
+    "qualita_usata": 0.88,
+    "ms": 403,
+    "ok": true,
+    "ruotata_dall_orientamento": true
+  }
+}

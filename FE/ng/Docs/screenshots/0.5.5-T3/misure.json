@@ -1,0 +1,30 @@
+{
+ "1920x1080": {
+  "slider_min": "0",
+  "avviso_visibile_a_tela_coperta": false,
+  "avviso_visibile_con_bianco": true,
+  "role": "status",
+  "testo": "Attenzione: una parte della tela è rimasta bianca e io non la dipingerò. Ingrandisci la foto, oppure torna indietro e scegli un'altra forma di tela, o cambia foto.",
+  "avviso_dopo_ritorno": false,
+  "avanti_attivo_con_avviso": true,
+  "colori": {
+   "color": "rgb(82, 45, 34)",
+   "bg": "color(srgb 0.973255 0.892 0.735686)"
+  },
+  "errori": []
+ },
+ "390x844": {
+  "slider_min": "0",
+  "avviso_visibile_a_tela_coperta": false,
+  "avviso_visibile_con_bianco": true,
+  "role": "status",
+  "testo": "Attenzione: una parte della tela è rimasta bianca e io non la dipingerò. Ingrandisci la foto, oppure torna indietro e scegli un'altra forma di tela, o cambia foto.",
+  "avviso_dopo_ritorno": false,
+  "avanti_attivo_con_avviso": true,
+  "colori": {
+   "color": "rgb(82, 45, 34)",
+   "bg": "color(srgb 0.973255 0.892 0.735686)"
+  },
+  "errori": []
+ }
+}

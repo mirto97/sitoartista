@@ -1,2 +1,3 @@
 *.zip
 *.generated.ts
+/public/generated/artworks/

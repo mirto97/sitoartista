@@ -1,14 +1,6 @@
-
 # Italian site copy
 
 Every string a visitor can see. Keys in English, text in Italian. Status: **draft** = not yet approved by the PO; **ok** = approved (D121).
-
-> **Righe che il front-end non usa** (verificato sul codice del progetto originale):
->
-> - `email.*` (29 righe, sezione "Email all'artista"): le usa solo il back-end per i testi delle email.
-> - `site.title`, `social.titolo`, `quadri.alt_default`: nessun uso trovato nel codice.
->
-> **Condivise con il back-end:** `dimmi.*` (il riepilogo della commissione nelle email le stampa).
 
 ## Global (0.1)
 
