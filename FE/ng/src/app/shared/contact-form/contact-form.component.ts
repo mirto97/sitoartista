@@ -64,8 +64,12 @@ export class ContactFormComponent {
   private readonly router = inject(Router);
   private startedAt = Date.now();
 
-  /** Riporta il form allo stato iniziale, come appena mostrato: il pannello lo usa a ogni apertura. */
+  /** Ripristina lo stato iniziale se non è in corso un invio. */
   reset(): void {
+    if (this.submitting()) {
+        return;
+    }
+
     this.form.reset();
     this.fieldErrors.set({});
     this.statusCopyKey.set(null);
