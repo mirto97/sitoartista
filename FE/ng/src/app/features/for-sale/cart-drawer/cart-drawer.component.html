@@ -1,0 +1,250 @@
+<button
+  #trigger
+  type="button"
+  class="cart-button"
+  aria-haspopup="dialog"
+  [attr.aria-label]="buttonLabel()"
+  [hidden]="buttonHidden()"
+  (click)="open()"
+>
+  <svg
+    viewBox="0 0 24 24"
+    width="24"
+    height="24"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M3 4h2.5l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.76L20 8H6.2" />
+    <circle cx="9.5" cy="19" r="1.4" />
+    <circle cx="17" cy="19" r="1.4" />
+  </svg>
+
+  <span class="cart-button__count" aria-hidden="true">
+    {{ cart.count() }}
+  </span>
+</button>
+
+<dialog
+  #dialog
+  class="cart"
+  aria-labelledby="cart-title"
+  (close)="onClose()"
+  (click)="onBackdropClick($event)"
+  (wheel)="$event.stopPropagation()"
+>
+  <div class="cart__panel">
+    <div class="cart__header">
+      <h2 id="cart-title">
+        {{ strings.t('carrello.titolo') }}
+      </h2>
+
+      <button
+        type="button"
+        class="cart__close"
+        [attr.aria-label]="strings.t('carrello.chiudi')"
+        (click)="close()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <p
+      class="cart__notice"
+      role="status"
+      aria-live="polite"
+    >{{ notice() }}</p>
+
+    <p
+      id="cart-empty"
+      class="cart__empty"
+      tabindex="-1"
+      [hidden]="success() || !cart.isEmpty()"
+    >
+      {{ strings.t('carrello.vuoto') }}
+    </p>
+
+    <p
+      id="cart-success"
+      class="cart__success"
+      tabindex="-1"
+      [hidden]="!success()"
+    >
+      {{ strings.t('carrello.successo') }}
+    </p>
+
+    <div
+      class="cart__body"
+      [hidden]="success() || cart.isEmpty()"
+    >
+      <ul class="cart__list">
+        @for (artwork of cart.items(); track artwork.slug; let index = $index) {
+          <li class="cart__row">
+            <img
+              [src]="artwork.thumbnailUrl ?? artwork.imageUrl"
+              alt=""
+              width="64"
+              height="64"
+              decoding="async"
+            />
+
+            <div class="cart__row-text">
+              <span class="cart__row-title">
+                {{ artwork.title }}
+              </span>
+
+              @if (metadata(artwork); as details) {
+                <span class="cart__row-meta">
+                  {{ details }}
+                </span>
+              }
+
+              <span class="cart__row-price">
+                {{ priceText(artwork.priceEur) }}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="cart__remove"
+              [attr.data-cart-remove]="index"
+              [attr.aria-label]="
+                strings.t('carrello.rimuovi', {
+                  titolo: artwork.title,
+                })
+              "
+              [disabled]="sending()"
+              (click)="remove(artwork.slug)"
+            >
+              ×
+            </button>
+          </li>
+        }
+      </ul>
+
+      @let total = cart.total();
+
+      @if (total !== null) {
+        <p class="cart__total">
+          <span>{{ strings.t('carrello.totale') }}</span>
+          <span>{{ priceText(total) }}</span>
+        </p>
+      }
+
+      <p class="cart__note">
+        {{ strings.t('carrello.nota') }}
+      </p>
+
+      <form
+        class="cart__form"
+        [formGroup]="form"
+        (ngSubmit)="submit()"
+        [attr.aria-busy]="sending()"
+        novalidate
+      >
+        <div class="cart__field">
+          <label for="cart-name">
+            {{ strings.t('contact.name') }}
+          </label>
+
+          <input
+            id="cart-name"
+            name="name"
+            type="text"
+            formControlName="name"
+            required
+            [maxlength]="limits.name.max"
+            autocomplete="name"
+            aria-describedby="cart-name-error"
+            [attr.aria-invalid]="errors().name ? 'true' : null"
+          />
+
+          <span
+            id="cart-name-error"
+            class="cart__error"
+          >{{ errorText('name') }}</span>
+        </div>
+
+        <div class="cart__field">
+          <label for="cart-email">
+            {{ strings.t('contact.email') }}
+          </label>
+
+          <input
+            id="cart-email"
+            name="email"
+            type="email"
+            formControlName="email"
+            required
+            [maxlength]="limits.email.max"
+            autocomplete="email"
+            aria-describedby="cart-email-error"
+            [attr.aria-invalid]="errors().email ? 'true' : null"
+          />
+
+          <span
+            id="cart-email-error"
+            class="cart__error"
+          >{{ errorText('email') }}</span>
+        </div>
+
+        <div class="cart__field">
+          <label for="cart-message">
+            {{ strings.t('carrello.messaggio') }}
+          </label>
+
+          <textarea
+            id="cart-message"
+            name="message"
+            formControlName="message"
+            rows="4"
+            [maxlength]="limits.message.max"
+            aria-describedby="cart-message-error"
+            [attr.aria-invalid]="errors().message ? 'true' : null"
+          ></textarea>
+
+          <span
+            id="cart-message-error"
+            class="cart__error"
+          >{{ errorText('message') }}</span>
+        </div>
+
+        <p class="cart__privacy">
+          {{ strings.t('contact.privacy') }}
+        </p>
+
+        <div class="cart__honeypot" aria-hidden="true">
+          <label for="cart-website">Sito web</label>
+
+          <input
+            id="cart-website"
+            name="website"
+            type="text"
+            formControlName="website"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="cart__submit"
+          [disabled]="sending()"
+        >
+          {{
+            strings.t(
+              sending() ? 'contact.sending' : 'carrello.invia'
+            )
+          }}
+        </button>
+      </form>
+    </div>
+  </div>
+</dialog>
