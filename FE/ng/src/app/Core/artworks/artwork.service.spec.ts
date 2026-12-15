@@ -158,4 +158,120 @@ describe('isVisibleOnSaleWall', () => {
       ),
     ).toBe(false);
   });
+
+  describe('Artwork images', () => {
+  const service = new ArtworkService();
+
+  function readWidths(srcset: string): number[] {
+    return srcset.split(',').map((entry) => {
+      const descriptor = entry.trim().split(/\s+/).at(-1);
+
+      return Number.parseInt(descriptor ?? '', 10);
+    });
+  }
+
+  it('contiene le dimensioni originali delle immagini', () => {
+    for (const artwork of service.getAll()) {
+      expect(artwork.imageWidth).toBeGreaterThan(0);
+      expect(artwork.imageHeight).toBeGreaterThan(0);
+    }
+  });
+
+  it('utilizza WebP come immagine principale', () => {
+    for (const artwork of service.getAll()) {
+      expect(artwork.imageUrl).toMatch(/\.webp$/);
+      expect(artwork.imageUrl).toContain(
+        `/generated/artworks/${artwork.slug}/`,
+      );
+    }
+  });
+
+  it('genera le stesse risoluzioni per AVIF e WebP', () => {
+    for (const artwork of service.getAll()) {
+      expect(readWidths(artwork.wallAvifSrcset)).toEqual(
+        readWidths(artwork.wallWebpSrcset),
+      );
+    }
+  });
+
+  it('non ingrandisce artificialmente le immagini della parete', () => {
+    for (const artwork of service.getAll()) {
+      const widths = readWidths(artwork.wallWebpSrcset);
+
+      expect(
+        widths.every((width) => width <= artwork.imageWidth),
+      ).toBe(true);
+    }
+  });
+
+  it('rispetta le risoluzioni previste per il corridoio', () => {
+    for (const artwork of service.getGallery()) {
+      const expected = [
+        ...new Set(
+          [240, 480, 960].map((width) =>
+            Math.min(width, artwork.imageWidth),
+          ),
+        ),
+      ];
+
+      expect(readWidths(artwork.wallWebpSrcset)).toEqual(
+        expected,
+      );
+    }
+  });
+
+  it('rispetta le risoluzioni previste per la parete in vendita', () => {
+    for (const artwork of service.getAll().filter((a) => a.forSale)) {
+      const expected = [
+        ...new Set(
+          [320, 640, 960, 1280].map((width) =>
+            Math.min(width, artwork.imageWidth),
+          ),
+        ),
+      ];
+
+      expect(readWidths(artwork.wallWebpSrcset)).toEqual(
+        expected,
+      );
+    }
+  });
+
+  it('limita lo zoom del corridoio a 2560 pixel', () => {
+    for (const artwork of service.getGallery()) {
+      expect(artwork.zoomImageWidth).toBe(
+        Math.min(artwork.imageWidth, 2560),
+      );
+    }
+  });
+
+  it('fornisce le varianti WebP per lo zoom', () => {
+    for (const artwork of service.getAll()) {
+      expect(artwork.zoomImageUrl).toMatch(/\.webp$/);
+
+      expect(
+        Math.max(...readWidths(artwork.zoomWebpSrcset)),
+      ).toBe(artwork.zoomImageWidth);
+    }
+  });
+
+  it('genera le miniature soltanto per i quadri acquistabili', () => {
+    for (const artwork of service.getAll()) {
+      if (artwork.forSale && artwork.status === 'available') {
+        expect(artwork.thumbnailUrl).toMatch(/\.webp$/);
+      } else {
+        expect(artwork.thumbnailUrl).toBeNull();
+      }
+    }
+  });
+
+  it('utilizza la foto HQ per lo zoom quando disponibile', () => {
+    for (const artwork of service.getAll()) {
+      if (artwork.highQualityImageUrl !== null) {
+        expect(artwork.highQualityImageUrl).toBe(
+          artwork.zoomImageUrl,
+        );
+      }
+    }
+  });
+});
 });

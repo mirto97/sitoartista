@@ -1,3 +1,4 @@
+import { generateArtworkImages } from './artwork-images.mjs';
 import {
   copyFileSync,
   mkdirSync,
@@ -188,8 +189,6 @@ function readArtwork(folder) {
   }
 
   const highQualityImage = highQualityImages[0];
-  const baseUrl = `/generated/artworks/${slug}`;
-  const imageName = image.slice(2);
 
   const artwork = {
     number,
@@ -224,10 +223,6 @@ function readArtwork(folder) {
     ),
     shape: shape === 'tondo' ? 'round' : 'rectangular',
 
-    imageUrl: `${baseUrl}/${imageName}`,
-    highQualityImageUrl: highQualityImage
-      ? `${baseUrl}/${highQualityImage}`
-      : null,
     alt: field(data, 'alt', isText),
     temporaryPhoto: field(
       data,
@@ -254,8 +249,10 @@ function readArtwork(folder) {
   return {
     artwork,
     published,
-    folder,
-    images: [imageName, ...highQualityImages],
+    imagePath,
+    highQualityPath: highQualityImage
+      ? join(folder, highQualityImage)
+      : null,
   };
 }
 
@@ -282,23 +279,46 @@ const published = records
   .filter((record) => record.published)
   .sort((a, b) => a.artwork.number - b.artwork.number);
 
-// Rigenera solo la cartella degli asset del catalogo.
-rmSync(PUBLIC, { recursive: true, force: true });
 mkdirSync(PUBLIC, { recursive: true });
 
-for (const { artwork, folder, images } of published) {
-  const target = join(PUBLIC, artwork.slug);
+const catalog = [];
 
-  mkdirSync(target, { recursive: true });
+for (const record of published) {
+  const { artwork, imagePath, highQualityPath } = record;
 
-  for (const image of images) {
-    copyFileSync(join(folder, image), join(target, image));
+  console.log(`Elaborazione immagini: ${artwork.slug}`);
+
+  const images = await generateArtworkImages({
+    sourcePath: imagePath,
+    highQualityPath,
+    forSale: artwork.forSale,
+    purchasable:
+      artwork.forSale && artwork.status === 'available',
+    outputDir: join(PUBLIC, artwork.slug),
+    baseUrl: `/generated/artworks/${artwork.slug}`,
+  });
+
+  catalog.push({
+    ...artwork,
+    ...images,
+  });
+}
+
+// Elimina gli asset dei quadri rimossi o non più pubblicati.
+const publishedSlugs = new Set(
+  catalog.map((artwork) => artwork.slug),
+);
+
+for (const entry of readdirSync(PUBLIC)) {
+  if (!publishedSlugs.has(entry)) {
+    rmSync(join(PUBLIC, entry), {
+      recursive: true,
+      force: true,
+    });
   }
 }
 
 mkdirSync(dirname(OUTPUT), { recursive: true });
-
-const catalog = published.map((record) => record.artwork);
 
 const content = `// Generato automaticamente: non modificare a mano.
 import type { Artwork } from './artwork.model';

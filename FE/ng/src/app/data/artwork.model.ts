@@ -18,12 +18,22 @@ export interface Artwork {
   readonly shape: ArtworkShape;
 
   readonly imageUrl: string;
+  readonly imageWidth: number;
+  readonly imageHeight: number;
+  readonly wallAvifSrcset: string;
+  readonly wallWebpSrcset: string;
+
+  readonly zoomImageUrl: string;
+  readonly zoomWebpSrcset: string;
+  readonly zoomImageWidth: number;
   readonly highQualityImageUrl: string | null;
+
+  readonly thumbnailUrl: string | null;
   readonly alt: string;
   readonly temporaryPhoto: boolean;
 
   readonly forSale: boolean;
-  readonly priceEur: number | null; //conterrà soltanto il prezzo pubblico
+  readonly priceEur: number | null;
   readonly priceVisible: boolean;
   readonly status: ArtworkStatus;
   readonly soldAt: string | null;
