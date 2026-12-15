@@ -1,0 +1,331 @@
+/* Pulsante flottante del carrello nella scena. */
+.cart-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--color-paper) 88%,
+    transparent
+  );
+  color: var(--color-wood);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+
+.cart-button[hidden] {
+  display: none;
+}
+
+.cart-button svg,
+.cart__close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cart-button__count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.35rem;
+  text-align: center;
+}
+
+/* Pannello laterale con transizione di apertura e chiusura. */
+.cart {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: min(26rem, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: -4px 0 24px rgb(0 0 0 / 0.25);
+  transform: translateX(0);
+  transition:
+    transform 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.cart:not([open]) {
+  transform: translateX(100%);
+}
+
+@starting-style {
+  .cart[open] {
+    transform: translateX(100%);
+  }
+}
+
+.cart::backdrop {
+  background: color-mix(
+    in srgb,
+    var(--color-ink) 55%,
+    transparent
+  );
+  transition:
+    opacity 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.cart:not([open])::backdrop {
+  opacity: 0;
+}
+
+@starting-style {
+  .cart[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart,
+  .cart::backdrop {
+    transition: none;
+  }
+}
+
+.cart__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cart__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cart__header h2 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.cart__close,
+.cart__remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Messaggi di stato. */
+.cart__notice {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 0.25rem;
+  font-weight: 600;
+  background: color-mix(
+    in srgb,
+    var(--color-accent) 20%,
+    var(--color-paper)
+  );
+  color: var(--color-ink);
+}
+
+.cart__notice:empty {
+  display: none;
+}
+
+.cart__empty,
+.cart__success {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cart__empty[hidden],
+.cart__success[hidden],
+.cart__body[hidden] {
+  display: none;
+}
+
+.cart__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Elenco dei quadri selezionati. */
+.cart__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart__row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart__row img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  background: var(--wall-shadow);
+}
+
+.cart__row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.cart__row-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.cart__row-meta,
+.cart__row-price {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.cart__row-price {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cart__remove {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.cart__total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.cart__note,
+.cart__privacy {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Form di richiesta di acquisto. */
+.cart__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cart__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.cart__field label {
+  font-weight: 600;
+}
+
+.cart__field input,
+.cart__field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  background: var(--color-paper);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.cart__field textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.cart__error {
+  min-height: 1.25em;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+}
+
+.cart__error:empty {
+  display: none;
+}
+
+/* Campo trappola antispam, nascosto anche agli screen reader. */
+.cart__honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cart__submit {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: none;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart__submit:disabled,
+.cart__remove:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

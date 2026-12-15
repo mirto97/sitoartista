@@ -1,0 +1,448 @@
+{
+  "esci": {
+    "1440x900": {
+      "zoom": {
+        "zk": "4.0000",
+        "transizione": "0s",
+        "tela": {
+          "x": 273.49951171875,
+          "y": 255.0606689453125,
+          "w": 495.875,
+          "h": 371.875
+        },
+        "scena": {
+          "x": 0,
+          "y": 75,
+          "w": 1440,
+          "h": 776
+        },
+        "card": {
+          "x": 1043.203125,
+          "y": 144.828125,
+          "w": 368,
+          "h": 175.578125
+        },
+        "tela_dentro_la_scena": true,
+        "tela_coperta_dalla_card": false,
+        "quota_della_scena": 0.4792203608247423
+      },
+      "bottoni_fine": [
+        "Indietro",
+        "Esci",
+        "Tieniti il quadro"
+      ],
+      "nota_fine": "Se esci, lascio il tuo quadro sul cavalletto all'ingresso, solo su questo dispositivo.",
+      "zoom_dopo_indietro": "1",
+      "zoom_di_nuovo": "4.0000",
+      "db_prima_di_esci": null,
+      "anteprima_finale": {
+        "tipo": "image/jpeg",
+        "byte": 347340,
+        "forma": "orizzontale"
+      },
+      "db_dopo_esci": {
+        "chiavi": [
+          "altezzaCm",
+          "forma",
+          "immagine",
+          "larghezzaCm",
+          "salvatoIl"
+        ],
+        "tipo": "image/jpeg",
+        "byte": 347340,
+        "larghezza": 1024,
+        "altezza": 768,
+        "forma": "orizzontale",
+        "larghezzaCm": 40,
+        "altezzaCm": 30,
+        "salvatoIl": "2026-10-21T12:20:48.872Z"
+      },
+      "rete_con_corpo_dopo_esci": [],
+      "sala": {
+        "layer_nascosto": false,
+        "opacita": "1",
+        "sprite": {
+          "l": 835.53125,
+          "t": 397.890625,
+          "r": 947.8125,
+          "b": 707.59375,
+          "src": "A-0.5-02-cavalletto.C0aTDfd__2pYtRJ.webp"
+        },
+        "quadro": {
+          "l": 859.671875,
+          "t": 515.25,
+          "r": 923.921875,
+          "b": 563.453125,
+          "tondo": false,
+          "raggio": "0px"
+        },
+        "figura_aria": "Il tuo quadro, sul cavalletto accanto alla porta dello studio.",
+        "ordine_tab": [
+          "quadri",
+          "dimmi",
+          "vendita",
+          "Togli il quadro"
+        ],
+        "togli": {
+          "w": 123.453125,
+          "h": 44,
+          "t": 713.5,
+          "sprite_bottom": 707.59375
+        },
+        "uscite": [
+          {
+            "id": "quadri",
+            "l": 165.28125,
+            "t": 238.953125,
+            "r": 363.375,
+            "b": 622.390625
+          },
+          {
+            "id": "dimmi",
+            "l": 653.9375,
+            "t": 327.4375,
+            "r": 825.625,
+            "b": 666.625
+          },
+          {
+            "id": "vendita",
+            "l": 1116.1875,
+            "t": 209.46875,
+            "r": 1314.28125,
+            "b": 622.40625
+          }
+        ]
+      },
+      "copia_del_giro_ha_il_cavalletto": true,
+      "axe_sala": [],
+      "tab_dalla_cima": [
+        "Vai al contenuto",
+        "Apri il menu",
+        "quadri",
+        "dimmi",
+        "vendita",
+        "Togli il quadro"
+      ],
+      "dopo_togli": {
+        "db": null,
+        "fuoco": {
+          "id": "quadri",
+          "href": "/i-miei-quadri"
+        },
+        "layer_vuoti": true
+      },
+      "inviato_pulsanti": [
+        "Esci"
+      ],
+      "inviato_db_senza_esci": {
+        "chiavi": [
+          "altezzaCm",
+          "forma",
+          "immagine",
+          "larghezzaCm",
+          "salvatoIl"
+        ],
+        "tipo": "image/jpeg",
+        "byte": 347340,
+        "larghezza": 1024,
+        "altezza": 768,
+        "forma": "orizzontale",
+        "larghezzaCm": 40,
+        "altezzaCm": 30,
+        "salvatoIl": "2026-10-21T12:21:02.340Z"
+      },
+      "inviato_zoom": "4.0000",
+      "rete_con_corpo_dopo_esci_inviato": [],
+      "sala_dopo_invio_ha_il_quadro": true,
+      "errori_della_pagina": [],
+      "sala_tondo": {
+        "layer_nascosto": false,
+        "opacita": "1",
+        "sprite": {
+          "l": 835.53125,
+          "t": 397.890625,
+          "r": 947.8125,
+          "b": 707.59375,
+          "src": "A-0.5-02-cavalletto.C0aTDfd__2pYtRJ.webp"
+        },
+        "quadro": {
+          "l": 843.609375,
+          "t": 467.046875,
+          "r": 939.984375,
+          "b": 563.46875,
+          "tondo": true,
+          "raggio": "50%"
+        },
+        "figura_aria": "Il tuo quadro, sul cavalletto accanto alla porta dello studio.",
+        "ordine_tab": [
+          "quadri",
+          "dimmi",
+          "vendita",
+          "Togli il quadro"
+        ],
+        "togli": {
+          "w": 123.453125,
+          "h": 44,
+          "t": 713.5,
+          "sprite_bottom": 707.59375
+        },
+        "uscite": [
+          {
+            "id": "quadri",
+            "l": 165.28125,
+            "t": 238.953125,
+            "r": 363.375,
+            "b": 622.390625
+          },
+          {
+            "id": "dimmi",
+            "l": 653.9375,
+            "t": 327.4375,
+            "r": 825.625,
+            "b": 666.625
+          },
+          {
+            "id": "vendita",
+            "l": 1116.1875,
+            "t": 209.46875,
+            "r": 1314.28125,
+            "b": 622.40625
+          }
+        ]
+      },
+      "db_tondo": {
+        "chiavi": [
+          "altezzaCm",
+          "forma",
+          "immagine",
+          "larghezzaCm",
+          "salvatoIl"
+        ],
+        "tipo": "image/jpeg",
+        "byte": 446111,
+        "larghezza": 1024,
+        "altezza": 1024,
+        "forma": "tondo",
+        "larghezzaCm": 60,
+        "altezzaCm": 60,
+        "salvatoIl": "2026-10-21T12:21:15.274Z"
+      },
+      "zoom_porta_cavalletto": {
+        "transform": "matrix(1.0878, 0, 0, 1.0878, 0, 0)",
+        "filtro": "brightness(1.281)"
+      },
+      "ridotto_zoom": {
+        "zk": "4.0000",
+        "transizione": "1e-05s",
+        "tela": {
+          "x": 273.49951171875,
+          "y": 255.0606689453125,
+          "w": 495.875,
+          "h": 371.875
+        },
+        "scena": {
+          "x": 0,
+          "y": 75,
+          "w": 1440,
+          "h": 776
+        },
+        "card": {
+          "x": 1043.203125,
+          "y": 144.828125,
+          "w": 368,
+          "h": 175.578125
+        },
+        "tela_dentro_la_scena": true,
+        "tela_coperta_dalla_card": false,
+        "quota_della_scena": 0.4792203608247423
+      },
+      "salvataggio_fallito_sala": {
+        "url": "/ingresso/",
+        "cavalletti_visibili": 0
+      },
+      "sala_vuota": {
+        "richieste_cavalletto": [],
+        "layer_visibili": 0,
+        "layer_con_figli": 0
+      }
+    },
+    "390x844": {
+      "zoom": {
+        "zk": "1.5930",
+        "transizione": "0s",
+        "tela": {
+          "x": 22.969482421875,
+          "y": 103.08607482910156,
+          "w": 344.0880126953125,
+          "h": 430.1099853515625
+        },
+        "scena": {
+          "x": 0,
+          "y": -18,
+          "w": 390,
+          "h": 632.359375
+        },
+        "card": {
+          "x": 0,
+          "y": 614.359375,
+          "w": 390,
+          "h": 180.140625
+        },
+        "tela_dentro_la_scena": true,
+        "tela_coperta_dalla_card": false,
+        "quota_della_scena": 0.8822769556290064
+      },
+      "bottoni_fine": [
+        "Indietro",
+        "Esci",
+        "Tieniti il quadro"
+      ],
+      "nota_fine": "Se esci, lascio il tuo quadro sul cavalletto all'ingresso, solo su questo dispositivo.",
+      "zoom_dopo_indietro": "1",
+      "zoom_di_nuovo": "1.5930",
+      "db_prima_di_esci": null,
+      "anteprima_finale": {
+        "tipo": "image/jpeg",
+        "byte": 353546,
+        "forma": "verticale"
+      },
+      "db_dopo_esci": {
+        "chiavi": [
+          "altezzaCm",
+          "forma",
+          "immagine",
+          "larghezzaCm",
+          "salvatoIl"
+        ],
+        "tipo": "image/jpeg",
+        "byte": 353546,
+        "larghezza": 819,
+        "altezza": 1024,
+        "forma": "verticale",
+        "larghezzaCm": 80,
+        "altezzaCm": 100,
+        "salvatoIl": "2026-10-21T12:21:42.338Z"
+      },
+      "rete_con_corpo_dopo_esci": [],
+      "sala": {
+        "layer_nascosto": false,
+        "opacita": "1",
+        "sprite": {
+          "l": 232.484375,
+          "t": 421.015625,
+          "r": 266.6875,
+          "b": 515.34375,
+          "src": "A-0.5-02-cavalletto.C0aTDfd__2pYtRJ.webp"
+        },
+        "quadro": {
+          "l": 230.046875,
+          "t": 422.484375,
+          "r": 269.203125,
+          "b": 471.421875,
+          "tondo": false,
+          "raggio": "0px"
+        },
+        "figura_aria": "Il tuo quadro, sul cavalletto accanto alla porta dello studio.",
+        "ordine_tab": [
+          "quadri",
+          "dimmi",
+          "vendita",
+          "Togli il quadro"
+        ],
+        "togli": {
+          "w": 123.453125,
+          "h": 44,
+          "t": 520.9375,
+          "sprite_bottom": 515.34375
+        },
+        "uscite": [
+          {
+            "id": "quadri",
+            "l": 31.1875,
+            "t": 361.765625,
+            "r": 85.78125,
+            "b": 557.40625
+          },
+          {
+            "id": "dimmi",
+            "l": 175.5,
+            "t": 382.734375,
+            "r": 230.09375,
+            "b": 522.484375
+          },
+          {
+            "id": "vendita",
+            "l": 308.09375,
+            "t": 347.796875,
+            "r": 362.6875,
+            "b": 557.421875
+          }
+        ]
+      },
+      "axe_sala": [],
+      "tab_dalla_cima": [
+        "Vai al contenuto",
+        "Apri il menu",
+        "quadri",
+        "dimmi",
+        "vendita",
+        "Togli il quadro"
+      ],
+      "dopo_togli": {
+        "db": null,
+        "fuoco": {
+          "id": "quadri",
+          "href": "/i-miei-quadri"
+        },
+        "layer_vuoti": true
+      },
+      "inviato_pulsanti": [
+        "Esci"
+      ],
+      "inviato_db_senza_esci": {
+        "chiavi": [
+          "altezzaCm",
+          "forma",
+          "immagine",
+          "larghezzaCm",
+          "salvatoIl"
+        ],
+        "tipo": "image/jpeg",
+        "byte": 353546,
+        "larghezza": 819,
+        "altezza": 1024,
+        "forma": "verticale",
+        "larghezzaCm": 80,
+        "altezzaCm": 100,
+        "salvatoIl": "2026-10-21T12:21:54.537Z"
+      },
+      "inviato_zoom": "1.5930",
+      "rete_con_corpo_dopo_esci_inviato": [],
+      "sala_dopo_invio_ha_il_quadro": true,
+      "errori_della_pagina": []
+    }
+  },
+  "axe": {
+    "1440x900": {
+      "fine": [],
+      "form": [],
+      "form-con-errori": [],
+      "form-errore-invio": [],
+      "inviato": []
+    },
+    "390x844": {
+      "fine": [],
+      "form": [],
+      "form-con-errori": [],
+      "form-errore-invio": [],
+      "inviato": []
+    },
+    "360x740": {
+      "fine": [],
+      "form": [],
+      "form-con-errori": [],
+      "form-errore-invio": [],
+      "inviato": []
+    }
+  }
+}

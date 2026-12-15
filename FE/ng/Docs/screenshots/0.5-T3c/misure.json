@@ -1,0 +1,588 @@
+{
+  "shots": {
+    "1440x900": {
+      "geometria": {},
+      "q2_avanti_senza_foto_disabilitato": true,
+      "chip_aria_expanded_chiuso": "false",
+      "chip_non_copre_la_tela": true,
+      "chip_aria_expanded_aperto": "true",
+      "avviso_aperto_visibile": true,
+      "avviso_richiuso_da_un_secondo_tocco": true,
+      "avviso_aperto_con_enter": true,
+      "avviso_chiuso_con_spazio": true,
+      "avviso_chiuso_da_avanti": true,
+      "q4_miniature": 4,
+      "avviso_chiuso_da_indietro": true,
+      "q7_avanti_senza_data_disabilitato": true,
+      "q7_data_min": "2026-11-03",
+      "q8_entro_comune": "CAP 06100 · Perugia",
+      "q8_nondisponibile_opzioni": [
+        "Spedizione in Italia",
+        "Vengo a ritirarlo io",
+        "Chiedi la consegna a mano\nAdesso non riesco a verificare la distanza: se la vuoi, chiedimela e ti farò sapere."
+      ],
+      "q8_avanti_dopo_scelta": true,
+      "q8_estero_opzioni": 0,
+      "q8_estero_avanti": true,
+      "risposte": {
+        "forma": "orizzontale",
+        "misura": "piccola",
+        "foto": true,
+        "soggetto": "animale",
+        "tecnica": "olio",
+        "perChi": "regalo",
+        "occasione": "Compleanno",
+        "dove": "soggiorno",
+        "quando": "data",
+        "data": "2027-03-01",
+        "cap": "06100",
+        "comune": "Perugia",
+        "consegna": "mano",
+        "estero": false,
+        "altro": "Il mio gatto si chiama Briciola."
+      },
+      "indietro_a_q9": "q9",
+      "indietro_fase": "8",
+      "errori_console": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 501 (Unsupported method ('POST'))"
+      ]
+    },
+    "390x844": {
+      "geometria": {
+        "scelta": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 944
+        },
+        "q1": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1067
+        },
+        "q2": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1035
+        },
+        "q3": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 996
+        },
+        "q4": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1283
+        },
+        "q5": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 951
+        },
+        "q6": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 996
+        },
+        "q7": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 996
+        },
+        "q8": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1008
+        },
+        "q9": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1102
+        },
+        "q10": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1093
+        },
+        "fine": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 880
+        }
+      },
+      "q2_avanti_senza_foto_disabilitato": true,
+      "q2_avviso_nella_card": {
+        "testo_visibile": true,
+        "testo_dentro_card_nota": true,
+        "chip_visibile": false
+      },
+      "chip_aria_expanded_chiuso": "false",
+      "chip_non_copre_la_tela": true,
+      "chip_aria_expanded_aperto": "true",
+      "avviso_aperto_visibile": true,
+      "avviso_aperto_dentro_la_card": true,
+      "avviso_aperto_non_copre_la_tela": true,
+      "avviso_richiuso_da_un_secondo_tocco": true,
+      "avviso_aperto_con_enter": true,
+      "avviso_chiuso_con_spazio": true,
+      "avviso_chiuso_da_avanti": true,
+      "q4_miniature": 4,
+      "avviso_chiuso_da_indietro": true,
+      "q7_avanti_senza_data_disabilitato": true,
+      "q7_data_min": "2026-11-03",
+      "q8_entro_comune": "CAP 06100 · Perugia",
+      "q8_nondisponibile_opzioni": [
+        "Spedizione in Italia",
+        "Vengo a ritirarlo io",
+        "Chiedi la consegna a mano\nAdesso non riesco a verificare la distanza: se la vuoi, chiedimela e ti farò sapere."
+      ],
+      "q8_avanti_dopo_scelta": true,
+      "q8_estero_opzioni": 0,
+      "q8_estero_avanti": true,
+      "risposte": {
+        "forma": "verticale",
+        "misura": "grande",
+        "foto": true,
+        "soggetto": "animale",
+        "tecnica": "olio",
+        "perChi": "regalo",
+        "occasione": "Compleanno",
+        "dove": "soggiorno",
+        "quando": "data",
+        "data": "2027-03-01",
+        "cap": "06100",
+        "comune": "Perugia",
+        "consegna": "mano",
+        "estero": false,
+        "altro": "Il mio gatto si chiama Briciola."
+      },
+      "indietro_a_q9": "q9",
+      "indietro_fase": "8",
+      "errori_console": [
+        "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+        "Failed to load resource: the server responded with a status of 501 (Unsupported method ('POST'))"
+      ]
+    },
+    "360x740": {
+      "geometria": {
+        "scelta": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 860
+        },
+        "q1": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1028
+        },
+        "q2": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 989
+        },
+        "q3": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 958
+        },
+        "q4": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1199
+        },
+        "q5": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 866
+        },
+        "q6": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 912
+        },
+        "q7": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 912
+        },
+        "q8": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 924
+        },
+        "q9": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1037
+        },
+        "q10": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 1009
+        },
+        "fine": {
+          "scena_in_the_first_screen": true,
+          "whole_easel_on_screen": true,
+          "photo_in_the_scene": true,
+          "page_title_in_the_scene": true,
+          "peek_row_above_the_bar": true,
+          "peek_row_on_screen": true,
+          "nothing_covers_canvas_or_photo_or_bar_stays": true,
+          "page_height": 796
+        }
+      },
+      "errori_console": []
+    }
+  },
+  "drop": {
+    "390x844": {
+      "stato": "pronto",
+      "foto_appesa": true,
+      "avanti_abilitato": true,
+      "errori_console": []
+    },
+    "1440x900": {
+      "stato": "pronto",
+      "foto_appesa": true,
+      "avanti_abilitato": true,
+      "errori_console": []
+    }
+  },
+  "tablet_768x1024": {
+    "geometria_q2": {
+      "vh": 1024,
+      "scrollY": 0,
+      "header": 75,
+      "scena": {
+        "x": 0,
+        "y": 75,
+        "width": 768,
+        "height": 1169.59375
+      },
+      "tela": {
+        "x": 173.15625,
+        "y": 234.71875,
+        "width": 425.359375,
+        "height": 531.703125
+      },
+      "foto": {
+        "x": 580.578125,
+        "y": 234.71875,
+        "width": 179.40625,
+        "height": 108.46875
+      },
+      "titolo": {
+        "x": 30.71875,
+        "y": 84.59375,
+        "width": 179.609375,
+        "height": 27.65625
+      },
+      "card": {
+        "x": 0,
+        "y": 1244.59375,
+        "width": 768,
+        "height": 241.5625
+      },
+      "testa": {
+        "x": 12.796875,
+        "y": 1252.59375,
+        "width": 742.40625,
+        "height": 20.78125
+      },
+      "piede": {
+        "x": 0,
+        "y": 1252.59375,
+        "width": 768,
+        "height": 55.390625
+      },
+      "prezzo": {
+        "x": 587.03125,
+        "y": 1252.59375,
+        "width": 168.171875,
+        "height": 20.78125
+      },
+      "chip": null,
+      "nota": {
+        "x": 12.796875,
+        "y": 1275.765625,
+        "width": 742.40625,
+        "height": 26.640625
+      },
+      "testoAvviso": {
+        "x": 12.796875,
+        "y": 1275.765625,
+        "width": 742.40625,
+        "height": 26.640625
+      },
+      "easelBottom": 1229,
+      "docHeight": 1535
+    },
+    "errori_console": []
+  },
+  "rete": {
+    "1440x900": {
+      "richieste_dopo_il_caricamento_della_foto": [
+        "GET /_astro/dipinto-worker-BdQMqx93.js (script)",
+        "POST /api/consegna (fetch)"
+      ]
+    },
+    "390x844": {
+      "richieste_dopo_il_caricamento_della_foto": [
+        "GET /_astro/dipinto-worker-BdQMqx93.js (script)",
+        "POST /api/consegna (fetch)"
+      ]
+    }
+  },
+  "tempi": {
+    "1440x900": {
+      "cpu_throttling": 4,
+      "prove": [
+        {
+          "foto_a_stadio_1_ms": 1880,
+          "q4_quattro_miniature_ms": 716,
+          "performance_measure_ms": [
+            504
+          ]
+        },
+        {
+          "foto_a_stadio_1_ms": 1907,
+          "q4_quattro_miniature_ms": 700,
+          "performance_measure_ms": [
+            497
+          ]
+        },
+        {
+          "foto_a_stadio_1_ms": 1863,
+          "q4_quattro_miniature_ms": 693,
+          "performance_measure_ms": [
+            489
+          ]
+        }
+      ]
+    },
+    "390x844": {
+      "cpu_throttling": 4,
+      "prove": [
+        {
+          "foto_a_stadio_1_ms": 1865,
+          "q4_quattro_miniature_ms": 773,
+          "performance_measure_ms": [
+            545
+          ]
+        },
+        {
+          "foto_a_stadio_1_ms": 1932,
+          "q4_quattro_miniature_ms": 727,
+          "performance_measure_ms": [
+            513
+          ]
+        },
+        {
+          "foto_a_stadio_1_ms": 1968,
+          "q4_quattro_miniature_ms": 706,
+          "performance_measure_ms": [
+            479
+          ]
+        }
+      ]
+    }
+  },
+  "axe": {
+    "1440x900": {
+      "scelta": [],
+      "q1": [],
+      "q2-senza-foto": [],
+      "q2": [],
+      "q3": [],
+      "q3-chip-aperto": [],
+      "q4": [],
+      "q5": [],
+      "q5-regalo": [],
+      "q7-data": [],
+      "q8-oltre": [],
+      "fine": []
+    },
+    "390x844": {
+      "scelta": [],
+      "q1": [],
+      "q2-senza-foto": [],
+      "q2": [],
+      "q3": [],
+      "q3-chip-aperto": [],
+      "q4": [],
+      "q5": [],
+      "q5-regalo": [],
+      "q7-data": [],
+      "q8-oltre": [],
+      "fine": []
+    },
+    "360x740": {
+      "scelta": [],
+      "q1": [],
+      "q2-senza-foto": [],
+      "q2": [],
+      "q3": [],
+      "q3-chip-aperto": [],
+      "q4": [],
+      "q5": [],
+      "q5-regalo": [],
+      "q7-data": [],
+      "q8-oltre": [],
+      "fine": []
+    }
+  },
+  "tastiera": {
+    "1440x900": {
+      "q1_dopo_continua": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Che tela immagini?"
+      },
+      "q2_dopo_avanti": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Carica la foto da cui dipingerò il tuo q"
+      },
+      "q3_dopo_avanti": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Che cosa ritrae la tua foto?"
+      },
+      "chip_aperto_con_enter": true,
+      "chip_chiuso_con_escape": true,
+      "passo": "q3"
+    },
+    "390x844": {
+      "q1_dopo_continua": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Che tela immagini?"
+      },
+      "q2_dopo_avanti": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Carica la foto da cui dipingerò il tuo q"
+      },
+      "q3_dopo_avanti": {
+        "tag": "H2",
+        "cls": "card__titolo",
+        "text": "Che cosa ritrae la tua foto?"
+      },
+      "chip_aperto_con_enter": true,
+      "chip_chiuso_con_escape": true,
+      "passo": "q3"
+    }
+  }
+}

@@ -1,0 +1,781 @@
+{
+  "checks": [
+    {
+      "check": "1440x900 Q4 shows four cards",
+      "ok": true,
+      "detail": "['Acquerello\\nVelature leggere, colori che sfumano ai bordi.', 'Acrilico\\nColori decisi e pennellate ben visibili.', 'Olio\\nColori ricchi e fusi, pennellate più corpose.', 'Decidi tu\\nScelgo io la tecnica più adatta alla tua foto.']"
+    },
+    {
+      "check": "1440x900 no Tempera card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 three thumbnails",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 combobox attributes",
+      "ok": true,
+      "detail": "altra-6-lista"
+    },
+    {
+      "check": "1440x900 the label and the hint are there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 1440x900 q4-lista-chiusa: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "1440x900 list open after typing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 one suggestion: Carboncino",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 nothing is active before an arrow key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 Down activates the first option",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 chip: Stile: Carboncino",
+      "ok": true,
+      "detail": "Stile: Carboncino"
+    },
+    {
+      "check": "1440x900 Olio is deselected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 answers: tecnica altra + tecnicaAltra",
+      "ok": true,
+      "detail": "('altra', 'carboncino')"
+    },
+    {
+      "check": "1440x900 the list is closed and the field emptied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 the easel is told: grigio",
+      "ok": true,
+      "detail": "{'forma': 'orizzontale', 'misura': 'piccola', 'tecnica': 'altra', 'tecnicaAltra': 'carboncino', 'tono': 'grigio', 'fase': 3, 'stato': 'pronto'}"
+    },
+    {
+      "check": "1440x900 canvas filter is grayscale(1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 the canvas shown is grey (colour spread under 5, against 61 for Olio)",
+      "ok": true,
+      "detail": "olio 60.7 → carboncino 2.2"
+    },
+    {
+      "check": "1440x900 the note under the chip is in view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 the note reads 100 €",
+      "ok": true,
+      "detail": "Questo stile aggiunge 100 € al prezzo indicativo: poi lo confermo o lo adatto io."
+    },
+    {
+      "check": "1440x900 the easel price: 150 + 100",
+      "ok": true,
+      "detail": "Prezzo indicativo: 250 €"
+    },
+    {
+      "check": "1440x900 Avanti is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 1440x900 q4-scelto: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "1440x900 choosing Acrilico removes the chip",
+      "ok": true,
+      "detail": "acrilico"
+    },
+    {
+      "check": "1440x900 and the grey filter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 up to 8 suggestions",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "check": "1440x900 the field and the first suggestion are in view inside the card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 the open list does not cover the canvas",
+      "ok": true,
+      "detail": "{'lista': {'x': 1061.59375, 'y': 326.796875, 'width': 331.21875, 'height': 432.75}, 'tela': {'x': 659.296875, 'y': 439.453125, 'width': 123.96875, 'height': 92.96875}}"
+    },
+    {
+      "check": "1440x900 nor the pegged photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 suggestions are at least 44 px tall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 1440x900 q4-lista-aperta: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "1440x900 Escape closes the list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 and the studio stays where it is",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 no match: one line, not selectable",
+      "ok": true,
+      "detail": "[\"Non lo trovo. Scegli una delle tecniche qui sopra e raccontamelo nell'ultima domanda.\"]"
+    },
+    {
+      "check": "1440x900 clicking that line chooses nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 Down on it activates nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 unmatched text is discarded on blur",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 Seppia: sepia filter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 Togli lo stile: nothing chosen, Avanti off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 and the focus is back in the field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 Tempera is the first suggestion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 a click selects",
+      "ok": true,
+      "detail": "tempera"
+    },
+    {
+      "check": "1440x900 Tempera paints in the engine's tempera mode, no tone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 the easel price: 150 + 100 for Tempera too",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 later stages keep the tone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 Indietro restores the chip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 and the easel's look",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 getRisposte holds both keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 Q8 reads 30 km",
+      "ok": true,
+      "detail": "Spedizione in Italia\nVengo a ritirarlo io\nConsegna a mano\nSei a meno di 30 km da me: posso portartelo a mano."
+    },
+    {
+      "check": "1440x900 Q8 credits Istat",
+      "ok": true,
+      "detail": "Dati dei CAP: GeoNames (CC BY 4.0) · Confini comunali: Istat (CC BY 4.0)"
+    },
+    {
+      "check": "1440x900 Q9: Tecnica · Carboncino + 100 €",
+      "ok": true,
+      "detail": "Tela · Orizzontale piccola (40 × 30 cm)\n150 €\nTecnica · Carboncino\n+ 100 €"
+    },
+    {
+      "check": "1440x900 Q9: total 250 €",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "1440x900 no page errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "390x844 Q4 shows four cards",
+      "ok": true,
+      "detail": "['Acquerello\\nVelature leggere, colori che sfumano ai bordi.', 'Acrilico\\nColori decisi e pennellate ben visibili.', 'Olio\\nColori ricchi e fusi, pennellate più corpose.', 'Decidi tu\\nScelgo io la tecnica più adatta alla tua foto.']"
+    },
+    {
+      "check": "390x844 no Tempera card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 three thumbnails",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 combobox attributes",
+      "ok": true,
+      "detail": "altra-6-lista"
+    },
+    {
+      "check": "390x844 the label and the hint are there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 390x844 q4-lista-chiusa: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "390x844 list open after typing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 one suggestion: Carboncino",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 nothing is active before an arrow key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 Down activates the first option",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 chip: Stile: Carboncino",
+      "ok": true,
+      "detail": "Stile: Carboncino"
+    },
+    {
+      "check": "390x844 Olio is deselected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 answers: tecnica altra + tecnicaAltra",
+      "ok": true,
+      "detail": "('altra', 'carboncino')"
+    },
+    {
+      "check": "390x844 the list is closed and the field emptied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 the easel is told: grigio",
+      "ok": true,
+      "detail": "{'forma': 'orizzontale', 'misura': 'piccola', 'tecnica': 'altra', 'tecnicaAltra': 'carboncino', 'tono': 'grigio', 'fase': 3, 'stato': 'pronto'}"
+    },
+    {
+      "check": "390x844 canvas filter is grayscale(1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 the canvas shown is grey (colour spread under 5, against 61 for Olio)",
+      "ok": true,
+      "detail": "olio 60.9 → carboncino 2.5"
+    },
+    {
+      "check": "390x844 the note reads 100 €",
+      "ok": true,
+      "detail": "Questo stile aggiunge 100 € al prezzo indicativo: poi lo confermo o lo adatto io."
+    },
+    {
+      "check": "390x844 the easel price: 150 + 100",
+      "ok": true,
+      "detail": "Prezzo indicativo: 250 €"
+    },
+    {
+      "check": "390x844 Avanti is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 390x844 q4-scelto: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "390x844 choosing Acrilico removes the chip",
+      "ok": true,
+      "detail": "acrilico"
+    },
+    {
+      "check": "390x844 and the grey filter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 up to 8 suggestions",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "check": "390x844 the open list does not cover the canvas",
+      "ok": true,
+      "detail": "{'lista': {'x': 15.1875, 'y': 1256, 'width': 359.625, 'height': 432.75}, 'tela': {'x': 141.921875, 'y': 383.546875, 'width': 108, 'height': 81}}"
+    },
+    {
+      "check": "390x844 nor the pegged photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 suggestions are at least 44 px tall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 390x844 q4-lista-aperta: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "390x844 Escape closes the list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 and the studio stays where it is",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 no match: one line, not selectable",
+      "ok": true,
+      "detail": "[\"Non lo trovo. Scegli una delle tecniche qui sopra e raccontamelo nell'ultima domanda.\"]"
+    },
+    {
+      "check": "390x844 clicking that line chooses nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 Down on it activates nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 unmatched text is discarded on blur",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 Seppia: sepia filter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 Togli lo stile: nothing chosen, Avanti off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 and the focus is back in the field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 Tempera is the first suggestion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 a tap selects",
+      "ok": true,
+      "detail": "tempera"
+    },
+    {
+      "check": "390x844 Tempera paints in the engine's tempera mode, no tone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 the easel price: 150 + 100 for Tempera too",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 later stages keep the tone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 Indietro restores the chip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 and the easel's look",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 getRisposte holds both keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 Q8 reads 30 km",
+      "ok": true,
+      "detail": "Spedizione in Italia\nVengo a ritirarlo io\nConsegna a mano\nSei a meno di 30 km da me: posso portartelo a mano."
+    },
+    {
+      "check": "390x844 Q8 credits Istat",
+      "ok": true,
+      "detail": "Dati dei CAP: GeoNames (CC BY 4.0) · Confini comunali: Istat (CC BY 4.0)"
+    },
+    {
+      "check": "390x844 Q9: Tecnica · Carboncino + 100 €",
+      "ok": true,
+      "detail": "Tela · Orizzontale piccola (40 × 30 cm)\n150 €\nTecnica · Carboncino\n+ 100 €"
+    },
+    {
+      "check": "390x844 Q9: total 250 €",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "390x844 no page errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "360x740 Q4 shows four cards",
+      "ok": true,
+      "detail": "['Acquerello\\nVelature leggere, colori che sfumano ai bordi.', 'Acrilico\\nColori decisi e pennellate ben visibili.', 'Olio\\nColori ricchi e fusi, pennellate più corpose.', 'Decidi tu\\nScelgo io la tecnica più adatta alla tua foto.']"
+    },
+    {
+      "check": "360x740 no Tempera card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 three thumbnails",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 combobox attributes",
+      "ok": true,
+      "detail": "altra-6-lista"
+    },
+    {
+      "check": "360x740 the label and the hint are there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 360x740 q4-lista-chiusa: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "360x740 list open after typing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 one suggestion: Carboncino",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 nothing is active before an arrow key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 Down activates the first option",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 chip: Stile: Carboncino",
+      "ok": true,
+      "detail": "Stile: Carboncino"
+    },
+    {
+      "check": "360x740 Olio is deselected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 answers: tecnica altra + tecnicaAltra",
+      "ok": true,
+      "detail": "('altra', 'carboncino')"
+    },
+    {
+      "check": "360x740 the list is closed and the field emptied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 the easel is told: grigio",
+      "ok": true,
+      "detail": "{'forma': 'orizzontale', 'misura': 'piccola', 'tecnica': 'altra', 'tecnicaAltra': 'carboncino', 'tono': 'grigio', 'fase': 3, 'stato': 'pronto'}"
+    },
+    {
+      "check": "360x740 canvas filter is grayscale(1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 the canvas shown is grey (colour spread under 5, against 61 for Olio)",
+      "ok": true,
+      "detail": "olio 61.5 → carboncino 2.5"
+    },
+    {
+      "check": "360x740 the note reads 100 €",
+      "ok": true,
+      "detail": "Questo stile aggiunge 100 € al prezzo indicativo: poi lo confermo o lo adatto io."
+    },
+    {
+      "check": "360x740 the easel price: 150 + 100",
+      "ok": true,
+      "detail": "Prezzo indicativo: 250 €"
+    },
+    {
+      "check": "360x740 Avanti is on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 360x740 q4-scelto: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "360x740 choosing Acrilico removes the chip",
+      "ok": true,
+      "detail": "acrilico"
+    },
+    {
+      "check": "360x740 and the grey filter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 up to 8 suggestions",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "check": "360x740 the open list does not cover the canvas",
+      "ok": true,
+      "detail": "{'lista': {'x': 15.1875, 'y': 1171.890625, 'width': 329.625, 'height': 432.75}, 'tela': {'x': 131, 'y': 324.34375, 'width': 99.6875, 'height': 74.765625}}"
+    },
+    {
+      "check": "360x740 nor the pegged photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 suggestions are at least 44 px tall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "axe 360x740 q4-lista-aperta: no violations",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "360x740 Escape closes the list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 and the studio stays where it is",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 no match: one line, not selectable",
+      "ok": true,
+      "detail": "[\"Non lo trovo. Scegli una delle tecniche qui sopra e raccontamelo nell'ultima domanda.\"]"
+    },
+    {
+      "check": "360x740 clicking that line chooses nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 Down on it activates nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 unmatched text is discarded on blur",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 Seppia: sepia filter",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 Togli lo stile: nothing chosen, Avanti off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 and the focus is back in the field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 Tempera is the first suggestion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 a tap selects",
+      "ok": true,
+      "detail": "tempera"
+    },
+    {
+      "check": "360x740 Tempera paints in the engine's tempera mode, no tone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 the easel price: 150 + 100 for Tempera too",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 later stages keep the tone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 Indietro restores the chip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 and the easel's look",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 getRisposte holds both keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 Q8 reads 30 km",
+      "ok": true,
+      "detail": "Spedizione in Italia\nVengo a ritirarlo io\nConsegna a mano\nSei a meno di 30 km da me: posso portartelo a mano."
+    },
+    {
+      "check": "360x740 Q8 credits Istat",
+      "ok": true,
+      "detail": "Dati dei CAP: GeoNames (CC BY 4.0) · Confini comunali: Istat (CC BY 4.0)"
+    },
+    {
+      "check": "360x740 Q9: Tecnica · Carboncino + 100 €",
+      "ok": true,
+      "detail": "Tela · Orizzontale piccola (40 × 30 cm)\n150 €\nTecnica · Carboncino\n+ 100 €"
+    },
+    {
+      "check": "360x740 Q9: total 250 €",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "360x740 no page errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "axe": {
+    "1440x900": {
+      "q4-lista-chiusa": [],
+      "q4-scelto": [],
+      "q4-lista-aperta": []
+    },
+    "390x844": {
+      "q4-lista-chiusa": [],
+      "q4-scelto": [],
+      "q4-lista-aperta": []
+    },
+    "360x740": {
+      "q4-lista-chiusa": [],
+      "q4-scelto": [],
+      "q4-lista-aperta": []
+    }
+  }
+}

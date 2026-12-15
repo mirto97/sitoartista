@@ -1,0 +1,49 @@
+{
+  "foto_posizione": {
+    "controlli": 18,
+    "falliti": []
+  },
+  "timing": [
+    {
+      "cpu_throttling": 1,
+      "ms_fino_alle_9_fasi": 1696,
+      "long_task_ms": [],
+      "max_long_task_ms": 0,
+      "worker": true
+    },
+    {
+      "cpu_throttling": 4,
+      "ms_fino_alle_9_fasi": 1882,
+      "long_task_ms": [
+        59,
+        52
+      ],
+      "max_long_task_ms": 59,
+      "worker": true
+    }
+  ],
+  "rete": {
+    "richieste_dopo_il_caricamento": 2,
+    "elenco": [
+      "GET http://127.0.0.1:4398/_astro/dipinto-worker-BxxO3ktT.js (script)",
+      "GET blob:http://127.0.0.1:4398/e6a22f53-b648-40eb-ab1c-a2d436dde9d9 (image)"
+    ],
+    "sospette": [],
+    "chiamate_fetch_beacon_xhr": []
+  },
+  "prove": {
+    "file_illeggibile_mostra_errore": true,
+    "file_illeggibile_senza_foto_resta_vuoto": true,
+    "file_illeggibile_tiene_la_foto": true,
+    "errore_sparisce_con_foto_buona": true,
+    "avviso_visibile_con_foto": true,
+    "testo_cambia_foto": true,
+    "tastiera_avanti": true,
+    "fase_testo": true,
+    "senza_js_frase": true,
+    "senza_js_link_contattami": true,
+    "senza_js_tela_vuota": true,
+    "lang_it": true,
+    "tela_role_img": true
+  }
+}

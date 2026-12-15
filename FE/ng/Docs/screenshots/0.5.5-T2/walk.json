@@ -1,0 +1,68 @@
+{
+ "1920x1080": {
+  "inquadratura_scelta": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "scala": 0.5357
+  },
+  "fine_pixel_margine": [
+   241,
+   235,
+   224
+  ],
+  "sala_quadro": [
+   731,
+   1023
+  ],
+  "ripreso_inquadratura": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "scala": 0.5357
+  },
+  "ripreso_uguale": true,
+  "ripreso_pixel_margine": [
+   241,
+   235,
+   224
+  ],
+  "q2_aperto": true,
+  "q2_bianco_visibile": true,
+  "invio": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email.",
+  "invio_kb": 1415,
+  "torna_alla_domanda_2": false,
+  "errori_console": []
+ },
+ "390x844": {
+  "inquadratura_scelta": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "scala": 0.5357
+  },
+  "fine_pixel_margine": [
+   241,
+   235,
+   224
+  ],
+  "sala_quadro": [
+   731,
+   1023
+  ],
+  "ripreso_inquadratura": {
+   "cx": 0.5,
+   "cy": 0.5,
+   "scala": 0.5357
+  },
+  "ripreso_uguale": true,
+  "ripreso_pixel_margine": [
+   241,
+   235,
+   224
+  ],
+  "q2_aperto": true,
+  "q2_bianco_visibile": true,
+  "invio": "Grazie! Ho ricevuto la tua richiesta: ti risponderò via email.",
+  "invio_kb": 1415,
+  "torna_alla_domanda_2": false,
+  "errori_console": []
+ }
+}
