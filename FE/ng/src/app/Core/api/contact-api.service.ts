@@ -54,11 +54,53 @@ function toFailure(error: unknown): ContactResult {
   return { kind: 'error' };
 }
 
-/** Estrae `errors` dal corpo di una risposta 400, se presente. */
+/** Verifica i campi e i codici di errore restituiti dal Worker. */
 function readFieldErrors(body: unknown): ContactFieldErrors | null {
-  if (typeof body !== 'object' || body === null || !('errors' in body)) {
+  if (
+    typeof body !== 'object' ||
+    body === null ||
+    !('errors' in body) ||
+    typeof body.errors !== 'object' ||
+    body.errors === null ||
+    Array.isArray(body.errors)
+  ) {
     return null;
   }
-  const { errors } = body;
-  return typeof errors === 'object' && errors !== null ? (errors as ContactFieldErrors) : null;
+
+  const errors: ContactFieldErrors = {};
+
+  for (const [field, code] of Object.entries(body.errors)) {
+    switch (field) {
+      case 'name':
+      case 'message':
+        if (code !== 'required' && code !== 'too_long') {
+          return null;
+        }
+        errors[field] = code;
+        break;
+
+      case 'email':
+        if (
+          code !== 'required' &&
+          code !== 'too_long' &&
+          code !== 'email_invalid'
+        ) {
+          return null;
+        }
+        errors.email = code;
+        break;
+
+      case 'page':
+        if (code !== 'too_long') {
+          return null;
+        }
+        errors.page = code;
+        break;
+
+      default:
+        return null;
+    }
+  }
+
+  return Object.keys(errors).length > 0 ? errors : null;
 }

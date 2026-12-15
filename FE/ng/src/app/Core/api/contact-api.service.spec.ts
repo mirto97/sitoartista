@@ -84,4 +84,47 @@ describe('ContactApiService', () => {
     const result = await submitAndReply((request) => request.error(new ProgressEvent('error')));
     expect(result).toEqual({ kind: 'error' });
   });
+
+  it.each([
+    null,
+    {},
+    { errors: null },
+    { errors: [] },
+    { errors: {} },
+    { errors: 'required' },
+    { errors: { unknown: 'required' } },
+    { errors: { name: 'unknown' } },
+    { errors: { name: 'email_invalid' } },
+    { errors: { email: 123 } },
+    { errors: { message: null } },
+    { errors: { page: 'required' } },
+    { errors: { email: 'email_invalid', name: 'unknown' } },
+  ])('rifiuta una risposta di errore non valida: %j', async (body) => {
+    const result = await submitAndReply((request) =>
+      request.flush(body, {
+        status: 400,
+        statusText: 'Bad Request',
+      }),
+    );
+
+    expect(result).toEqual({ kind: 'error' });
+  });
+
+  it('accetta più errori di campo validi nella stessa risposta', async () => {
+    const errors = {
+      name: 'required',
+      email: 'email_invalid',
+      message: 'too_long',
+      page: 'too_long',
+    };
+
+    const result = await submitAndReply((request) =>
+      request.flush(
+        { ok: false, errors },
+        { status: 400, statusText: 'Bad Request' },
+      ),
+    );
+
+    expect(result).toEqual({ kind: 'invalid', errors });
+  });
 });

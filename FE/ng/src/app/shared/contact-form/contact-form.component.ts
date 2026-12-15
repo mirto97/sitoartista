@@ -94,6 +94,11 @@ export class ContactFormComponent {
     const { valid, errors } = validateContact({ name, email, message, page });
     if (!valid) {
       this.fieldErrors.set(pickErrors(errors));
+
+      if (errors.page) {
+        this.statusCopyKey.set('contact.error');
+      }
+
       return;
     }
 
@@ -112,6 +117,11 @@ export class ContactFormComponent {
         break;
       case 'invalid':
         this.fieldErrors.set(result.errors);
+
+        if (result.errors.page) {
+          this.statusCopyKey.set('contact.error');
+        }
+
         break;
       case 'rate_limited':
         this.statusCopyKey.set('contact.error_rate');

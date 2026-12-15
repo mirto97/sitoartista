@@ -200,4 +200,18 @@ describe('ContactFormComponent', () => {
     expect(submit).toHaveBeenCalledTimes(2);
     expect(root.querySelector('.contact-form__success')).not.toBeNull();
   });
+
+  it('mostra un errore generico se il Worker rifiuta il campo page', async () => {
+    const { fill, submitForm, text } = await setup({
+      kind: 'invalid',
+      errors: { page: 'too_long' },
+    });
+
+    fillValid(fill);
+    await submitForm();
+
+    expect(text('.contact-form__status')).toBe(
+      'Qualcosa non ha funzionato. Riprova tra qualche minuto.',
+    );
+  });
 });
