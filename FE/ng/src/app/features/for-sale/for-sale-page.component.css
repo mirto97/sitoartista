@@ -3,7 +3,6 @@
   flex: 1;
   min-width: 0;
 }
-
 .wall {
   container-type: size;
   position: relative;
@@ -19,7 +18,6 @@
   --fill-h: var(--fill-h-horizontal);
   --fill-w: var(--fill-w-horizontal);
 }
-
 @media (orientation: portrait) {
   .wall {
     --eye-line: var(--eye-vertical);
@@ -28,10 +26,7 @@
     --fill-w: var(--fill-w-vertical);
   }
 }
-
-.wall:focus {
-  outline: none;
-}
+.wall:focus { outline: none; }
 
 /* Camera e scala espositiva comune a tutti i quadri. */
 .wall__camera {
@@ -44,14 +39,8 @@
 .wall__css-background {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    var(--wall) 0%,
-    var(--wall) 35%,
-    var(--wall-shadow) 100%
-  );
+  background: linear-gradient(90deg, var(--wall) 0%, var(--wall) 35%, var(--wall-shadow) 100%);
 }
-
 .wall__css-background::before,
 .wall__css-background::after {
   content: '';
@@ -60,30 +49,18 @@
   right: 0;
   pointer-events: none;
 }
-
 .wall__css-background::before {
   bottom: 12cqh;
   height: 2.5cqh;
   background: var(--baseboard);
-  box-shadow:
-    0 -1px 0 color-mix(in srgb, var(--wall-shadow) 80%, transparent),
-    0 1px 3px rgb(0 0 0 / 0.12);
+  box-shadow: 0 -1px 0 color-mix(in srgb, var(--wall-shadow) 80%, transparent), 0 1px 3px rgb(0 0 0 / 0.12);
 }
-
 .wall__css-background::after {
   bottom: 0;
   height: 12cqh;
   background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 11.6vw,
-      rgb(0 0 0 / 0.18) 11.6vw calc(11.6vw + 2px)
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--floor) 80%, black) 0%,
-      var(--floor) 40%
-    );
+    repeating-linear-gradient(90deg, transparent 0 11.6vw, rgb(0 0 0 / 0.18) 11.6vw calc(11.6vw + 2px)),
+    linear-gradient(180deg, color-mix(in srgb, var(--floor) 80%, black) 0%, var(--floor) 40%);
 }
 
 /* Sfondo fotografico responsive. */
@@ -92,14 +69,26 @@
   inset: 0;
   pointer-events: none;
 }
-
+.wall__strip {
+  position: absolute;
+  inset: 0;
+}
+.wall__strip + .wall__strip { opacity: 0; }
+.wall__copy {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+}
+.wall__copy:first-child { left: -100%; transform: scaleX(-1); }
+.wall__copy:last-child { left: 100%; transform: scaleX(-1); }
 .wall__background picture,
 .wall__artwork picture {
   display: block;
   width: 100%;
   height: 100%;
 }
-
 .wall__background-image,
 .wall__artwork-image {
   display: block;
@@ -109,29 +98,16 @@
   user-select: none;
   -webkit-user-drag: none;
 }
-
-.wall__background-image {
-  object-position: var(--focus);
-}
-
+.wall__background-image { object-position: var(--focus); }
 @media (orientation: portrait) {
-  .wall--missing-vertical .wall__background {
-    display: none;
-  }
+  .wall--missing-vertical .wall__background { display: none; }
 }
-
 @media (orientation: landscape) {
-  .wall--missing-horizontal .wall__background {
-    display: none;
-  }
+  .wall--missing-horizontal .wall__background { display: none; }
 }
 
 /* Quadri. */
-.wall__paintings {
-  position: absolute;
-  inset: 0;
-}
-
+.wall__paintings { position: absolute; inset: 0; }
 .wall__item {
   position: absolute;
   left: 50%;
@@ -141,24 +117,16 @@
   transform: translate(-50%, -50%);
   visibility: hidden;
 }
-
-.wall__item--current {
-  visibility: visible;
-}
-
+.wall__item--current,
+.wall__item--arriving { visibility: visible; }
 .wall__artwork {
   position: absolute;
   inset: 0;
   background: var(--wall-shadow);
-  box-shadow:
-    0.9cqw 1.2cqw 2.2cqw rgb(60 40 30 / 0.28),
-    0.15cqw 0.2cqw 0.4cqw rgb(60 40 30 / 0.3);
+  box-shadow: 0.9cqw 1.2cqw 2.2cqw rgb(60 40 30 / 0.28), 0.15cqw 0.2cqw 0.4cqw rgb(60 40 30 / 0.3);
 }
-
 .wall__item--round .wall__artwork,
-.wall__item--round .wall__artwork-image {
-  border-radius: 50%;
-}
+.wall__item--round .wall__artwork-image { border-radius: 50%; }
 
 /* Cartellino del prezzo. */
 .wall__price {
@@ -193,19 +161,13 @@
   gap: 0.25rem;
   text-align: center;
 }
-
 .wall__name {
   margin: 0;
   font-size: clamp(1rem, 2.1cqw, 1.25rem);
   line-height: 1.25;
   color: var(--color-wood);
 }
-
-.wall__metadata {
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--color-text-muted);
-}
+.wall__metadata { margin: 0; font-size: 0.8125rem; color: var(--color-text-muted); }
 
 /* Controlli della scena. */
 .wall__title {
@@ -216,7 +178,6 @@
   font-size: clamp(1rem, 2.4cqw, 1.5rem);
   z-index: 2;
 }
-
 .wall__arrow {
   position: absolute;
   top: var(--eye);
@@ -234,11 +195,7 @@
   cursor: pointer;
   z-index: 3;
 }
-
-.wall__arrow[hidden] {
-  display: none;
-}
-
+.wall__arrow[hidden] { display: none; }
 .wall__arrow svg {
   fill: none;
   stroke: currentColor;
@@ -246,15 +203,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-.wall__arrow--previous {
-  left: 2cqw;
-}
-
-.wall__arrow--next {
-  right: 2cqw;
-}
-
+.wall__arrow--previous { left: 2cqw; }
+.wall__arrow--next { right: 2cqw; }
 .wall__status {
   position: absolute;
   left: 0;
@@ -276,7 +226,4 @@
   padding: var(--space-4);
   text-align: center;
 }
-
-.wall__empty {
-  max-width: 32rem;
-}
+.wall__empty { max-width: 32rem; }

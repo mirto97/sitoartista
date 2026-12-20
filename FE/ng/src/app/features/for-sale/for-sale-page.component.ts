@@ -6,6 +6,7 @@ import {
   DestroyRef,
   ElementRef,
   inject,
+  Injector,
   signal,
   viewChild,
 } from '@angular/core';
@@ -21,13 +22,15 @@ import {
   formatPrice,
   metadataLine,
 } from '../../lib/artwork-details';
+import { WalkController } from '../../lib/scene-walk';
 import {
   coverBand,
-  eyeMap,
-  nextIndex,
   Size,
   wallScale,
+  eyeMap,
 } from '../../lib/white-wall-geometry';
+import { WallMotion } from './wall-motion';
+import { bindWallInput } from './wall-input';
 
 interface WallArtwork {
   readonly artwork: Artwork;
@@ -46,9 +49,11 @@ interface WallArtwork {
 export class ForSalePageComponent {
   private readonly artworkService = inject(ArtworkService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+
+  private controller?: WalkController;
 
   protected readonly strings = inject(StringsService);
-
   protected readonly config = WHITE_WALL_SCENE;
   protected readonly backgrounds = WHITE_WALL_BACKGROUNDS;
 
@@ -78,6 +83,7 @@ export class ForSalePageComponent {
     h: Math.max(1, ...this.paintings.map(({ size }) => size.h)),
   };
 
+  protected readonly targetIndex = signal<number | null>(null);
   protected readonly currentIndex = signal(0);
   protected readonly beamBottom = signal(0);
 
@@ -104,9 +110,7 @@ export class ForSalePageComponent {
   }
 
   protected navigate(delta: number): void {
-    this.currentIndex.update((current) =>
-      nextIndex(current, delta, this.paintings.length),
-    );
+    this.controller?.go(delta);
   }
 
   private getPriceCard(artwork: Artwork): string | null {
@@ -128,9 +132,64 @@ export class ForSalePageComponent {
     }
   }
 
-  // Aggiorna la geometria dello sfondo al ridimensionamento.
+  private arrive(scene: HTMLElement, index: number): void {
+    this.currentIndex.set(index);
+    this.targetIndex.set(null);
+
+    // Se la freccia attiva scompare, passa il focus a quella opposta.
+    const focused = scene.ownerDocument.activeElement;
+
+    if (
+      !focused ||
+      !scene.contains(focused) ||
+      !focused.matches('.wall__arrow')
+    ) {
+      return;
+    }
+
+    afterNextRender(
+      () => {
+        const active = scene.ownerDocument.activeElement;
+
+        if (
+          focused.hasAttribute('hidden') &&
+          (active === focused || active === scene.ownerDocument.body)
+        ) {
+          scene
+            .querySelector<HTMLButtonElement>('.wall__arrow:not([hidden])')
+            ?.focus({ preventScroll: true });
+        }
+      },
+      { injector: this.injector },
+    );
+  }
+
+  // Rimanda le misurazioni fino al termine del movimento.
   private observeScene(): void {
+    if (!this.paintings.length) return;
+
     const scene = this.sceneRef().nativeElement;
+    const motion = new WallMotion(scene);
+
+    let pendingLayout = false;
+
+    const controller = new WalkController(
+      this.paintings.length,
+      (from, to, done) => {
+        this.targetIndex.set(to);
+        motion.play(from, to, this.config.walk, done);
+      },
+      (index) => {
+        this.arrive(scene, index);
+
+        if (pendingLayout) update();
+      },
+    );
+
+    this.controller = controller;
+    this.destroyRef.onDestroy(
+      bindWallInput(scene, controller, this.config.input),
+    );
 
     const portraitQuery =
       typeof window.matchMedia === 'function'
@@ -138,55 +197,86 @@ export class ForSalePageComponent {
         : null;
 
     const update = (): void => {
-    const view = {
-      W: scene.clientWidth,
-      H: scene.clientHeight,
+      if (controller.busy) {
+        pendingLayout = true;
+        return;
+      }
+
+      pendingLayout = false;
+
+      const view = {
+        W: scene.clientWidth,
+        H: scene.clientHeight,
+      };
+
+      if (view.W <= 0 || view.H <= 0) {
+        return;
+      }
+
+      const orientation = portraitQuery?.matches
+        ? 'vertical'
+        : 'horizontal';
+
+      const config = this.config.orientations[orientation];
+
+      const k = wallScale(view, this.maxCm, config.fill);
+
+      const { eyeY } = eyeMap(
+        config.eyeLine,
+        view,
+        k,
+        this.config.eyeHeightCm,
+      );
+
+      const band = coverBand(
+        this.backgrounds[orientation] ? config : null,
+        view,
+      );
+
+      scene.style.setProperty('--k', `${k}px`);
+      scene.style.setProperty('--eye', `${eyeY}px`);
+
+      motion.layout(
+        view,
+        k,
+        this.paintings,
+        this.config.spacing.marginPx,
+        band.place,
+        controller.index,
+      );
+
+      this.beamBottom.set(
+        Math.max(0, Math.round(band.beamBottomY)),
+      );
     };
-
-    if (view.W <= 0 || view.H <= 0) {
-      return;
-    }
-
-    const orientation = portraitQuery?.matches
-      ? 'vertical'
-      : 'horizontal';
-
-    const config = this.config.orientations[orientation];
-
-    const k = wallScale(view, this.maxCm, config.fill);
-
-    const { eyeY } = eyeMap(
-      config.eyeLine,
-      view,
-      k,
-      this.config.eyeHeightCm,
-    );
-
-    const band = coverBand(
-      this.backgrounds[orientation] ? config : null,
-      view,
-    );
-
-    scene.style.setProperty('--k', `${k}px`);
-    scene.style.setProperty('--eye', `${eyeY}px`);
-
-    this.beamBottom.set(
-      Math.max(0, Math.round(band.beamBottomY)),
-    );
-  };
 
     const observer =
       typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(update)
         : null;
 
-    observer?.observe(scene);
+    if (observer) {
+      observer.observe(scene);
+    } else {
+      window.addEventListener('resize', update);
+    }
+
+    document.fonts?.ready.then(() => {
+      if (!this.destroyRef.destroyed) update();
+    });
+
     portraitQuery?.addEventListener('change', update);
 
     update();
 
     this.destroyRef.onDestroy(() => {
+      motion.destroy();
       observer?.disconnect();
+
+      if (!observer) {
+        window.removeEventListener('resize', update);
+      }
+
       portraitQuery?.removeEventListener('change', update);
     });
   }

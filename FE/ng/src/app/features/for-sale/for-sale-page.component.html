@@ -28,59 +28,46 @@
   } @else {
     <div class="wall__camera">
       <div class="wall__css-background" aria-hidden="true"></div>
-
       @if (fallbackBackground; as background) {
         <div class="wall__background" aria-hidden="true">
-          <picture>
-            @if (backgrounds.vertical; as verticalBackground) {
-              <source
-                media="(orientation: portrait)"
-                type="image/avif"
-                [srcset]="verticalBackground.avifSrcset"
-                sizes="100vw"
-              />
-              <source
-                media="(orientation: portrait)"
-                type="image/webp"
-                [srcset]="verticalBackground.webpSrcset"
-                sizes="100vw"
-              />
-            }
-
-            @if (backgrounds.horizontal; as horizontalBackground) {
-              <source
-                type="image/avif"
-                [srcset]="horizontalBackground.avifSrcset"
-                sizes="100vw"
-              />
-              <source
-                type="image/webp"
-                [srcset]="horizontalBackground.webpSrcset"
-                sizes="100vw"
-              />
-            }
-
-            <img
-              class="wall__background-image"
-              [src]="background.imageUrl"
-              [srcset]="background.webpSrcset"
-              [width]="background.width"
-              [height]="background.height"
-              sizes="100vw"
-              alt=""
-              loading="eager"
-              decoding="async"
-              draggable="false"
-            />
-          </picture>
+          @for (layer of [0, 1]; track layer) {
+            <div class="wall__strip">
+              @for (slot of [-1, 0, 1]; track slot) {
+                <div class="wall__copy">
+                  <picture>
+                    @if (backgrounds.vertical; as verticalBackground) {
+                      <source media="(orientation: portrait)" type="image/avif" [srcset]="verticalBackground.avifSrcset" sizes="100vw" />
+                      <source media="(orientation: portrait)" type="image/webp" [srcset]="verticalBackground.webpSrcset" sizes="100vw" />
+                    }
+                    @if (backgrounds.horizontal; as horizontalBackground) {
+                      <source type="image/avif" [srcset]="horizontalBackground.avifSrcset" sizes="100vw" />
+                      <source type="image/webp" [srcset]="horizontalBackground.webpSrcset" sizes="100vw" />
+                    }
+                    <img
+                      class="wall__background-image"
+                      [src]="background.imageUrl"
+                      [srcset]="background.webpSrcset"
+                      [width]="background.width"
+                      [height]="background.height"
+                      sizes="100vw"
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </picture>
+                </div>
+              }
+            </div>
+          }
         </div>
       }
-
       <div class="wall__paintings">
         @for (painting of paintings; track painting.artwork.slug; let i = $index) {
           <article
             class="wall__item"
             [class.wall__item--current]="i === currentIndex()"
+            [class.wall__item--arriving]="i === targetIndex()"
             [class.wall__item--round]="painting.artwork.shape === 'round'"
             [attr.aria-label]="painting.artwork.title"
             [attr.aria-hidden]="i !== currentIndex() ? 'true' : null"
@@ -89,97 +76,58 @@
           >
             <div class="wall__artwork">
               <picture>
-                <source
-                  type="image/avif"
-                  [srcset]="painting.artwork.wallAvifSrcset"
-                  sizes="(min-width: 900px) 40vw, 72vw"
-                />
-                <source
-                  type="image/webp"
-                  [srcset]="painting.artwork.wallWebpSrcset"
-                  sizes="(min-width: 900px) 40vw, 72vw"
-                />
+                <source type="image/avif" [srcset]="painting.artwork.wallAvifSrcset" sizes="(min-width: 900px) 40vw, 72vw" />
+                <source type="image/webp" [srcset]="painting.artwork.wallWebpSrcset" sizes="(min-width: 900px) 40vw, 72vw" />
                 <img
                   class="wall__artwork-image"
                   [src]="painting.artwork.imageUrl"
                   [alt]="painting.artwork.alt"
                   [width]="painting.artwork.imageWidth"
                   [height]="painting.artwork.imageHeight"
-                  [loading]="i < 2 ? 'eager' : 'lazy'"
+                  [loading]="i <= currentIndex() + 1 ? 'eager' : 'lazy'"
                   decoding="async"
                   draggable="false"
                 />
               </picture>
-
               @if (painting.priceCard !== null) {
-                <span class="wall__price">
-                  {{ painting.priceCard }}
-                </span>
+                <span class="wall__price">{{ painting.priceCard }}</span>
               }
             </div>
-
             <div class="wall__label">
-              <h2 class="wall__name">
-                {{ painting.artwork.title }}
-              </h2>
-
+              <h2 class="wall__name">{{ painting.artwork.title }}</h2>
               @if (painting.metadata) {
-                <p class="wall__metadata">
-                  {{ painting.metadata }}
-                </p>
+                <p class="wall__metadata">{{ painting.metadata }}</p>
               }
             </div>
           </article>
         }
       </div>
     </div>
-
-    <h1 class="wall__title">
-      {{ strings.t('vendita.titolo') }}
-    </h1>
-
+    <h1 class="wall__title">{{ strings.t('vendita.titolo') }}</h1>
     <button
       type="button"
       class="wall__arrow wall__arrow--previous"
+      [attr.aria-disabled]="targetIndex() !== null ? 'true' : null"
       [hidden]="!hasPrevious()"
       [attr.aria-label]="strings.t('vendita.precedente')"
       (click)="navigate(-1)"
     >
-      <svg
-        viewBox="0 0 24 24"
-        width="24"
-        height="24"
-        aria-hidden="true"
-        focusable="false"
-      >
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
         <path d="M15 5l-7 7 7 7" />
       </svg>
     </button>
-
     <button
       type="button"
       class="wall__arrow wall__arrow--next"
+      [attr.aria-disabled]="targetIndex() !== null ? 'true' : null"
       [hidden]="!hasNext()"
       [attr.aria-label]="strings.t('vendita.successivo')"
       (click)="navigate(1)"
     >
-      <svg
-        viewBox="0 0 24 24"
-        width="24"
-        height="24"
-        aria-hidden="true"
-        focusable="false"
-      >
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
         <path d="M9 5l7 7-7 7" />
       </svg>
     </button>
-
-    <p
-      class="wall__status"
-      role="status"
-      aria-live="polite"
-    >
-      {{ positionText() }}
-    </p>
+    <p class="wall__status" role="status" aria-live="polite">{{ positionText() }}</p>
   }
 </section>
