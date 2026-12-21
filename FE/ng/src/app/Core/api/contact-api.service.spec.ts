@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom } from '../../../../node_modules/rxjs/dist/types';
 import { describe, expect, it } from 'vitest';
 import { ContactApiService, ContactResult, ContactSubmission } from './contact-api.service';
 

@@ -6,6 +6,9 @@ import { ArtworkService } from '../../core/artworks/artwork.service';
 import { Artwork } from '../../data/artwork.model';
 import { ForSalePageComponent } from './for-sale-page.component';
 import { WallMotion } from './wall-motion';
+import { PurchaseRequestApiService } from '../../core/api/purchase-request-api.service';
+import { ARTWORK_PREFERENCES_STORAGE } from '../../core/artworks/artwork-preferences.service';
+import { CartService } from '../../core/artworks/cart.service';
 
 const ARTWORK: Artwork = {
   number: 1,
@@ -58,7 +61,20 @@ describe('ForSalePageComponent', () => {
       imports: [ForSalePageComponent],
       providers: [
         provideRouter([]),
-        { provide: ArtworkService, useValue: { getForSale: () => artworks } },
+        { provide: ARTWORK_PREFERENCES_STORAGE, useValue: null },
+        { provide: PurchaseRequestApiService, useValue: { submit: vi.fn() } },
+        {
+          provide: ArtworkService,
+          useValue: {
+            getForSale: () => artworks,
+            getAvailableForSale: () =>
+              artworks.filter(
+                (item) => item.forSale && item.status === 'available',
+              ),
+            findBySlug: (slug: string) =>
+              artworks.find((item) => item.slug === slug),
+          },
+        },
       ],
     });
     const fixture = TestBed.createComponent(ForSalePageComponent);
@@ -76,6 +92,7 @@ describe('ForSalePageComponent', () => {
     expect(root.querySelector('.wall__item')).toBeNull();
     expect(root.querySelector('.wall__arrow')).toBeNull();
     expect(root.querySelector('.wall__empty a')?.getAttribute('href')).toBe('/ingresso');
+    expect(root.querySelector('app-cart-drawer')).toBeNull();
   });
   it('mostra inizialmente il primo quadro', async () => {
     const { root, current, previous, next, text } = await render();
@@ -109,6 +126,9 @@ describe('ForSalePageComponent', () => {
     next().click();
     await fixture.whenStable();
     expect(play).toHaveBeenCalledTimes(1);
+    expect(
+      current()?.querySelector<HTMLButtonElement>('.wall__cart-toggle')?.disabled,
+    ).toBe(true);
     expect(current()?.getAttribute('aria-label')).toBe(ARTWORK.title);
     expect(text('.wall__status')).toBe('Quadro 1 di 2');
     expect(root.querySelector('.wall__item--arriving')?.getAttribute('aria-label')).toBe(SECOND_ARTWORK.title);
@@ -128,10 +148,59 @@ describe('ForSalePageComponent', () => {
     expect(current()?.querySelector('.wall__price')).toBeNull();
     expect(previous().hidden).toBe(true);
     expect(next().hidden).toBe(true);
+    expect(current()?.querySelector('.wall__cart-toggle')).not.toBeNull();
   });
   it('mostra lo stato dei quadri riservati e venduti', async () => {
     const { root } = await render([SECOND_ARTWORK, { ...ARTWORK, status: 'sold' }]);
     const cards = Array.from(root.querySelectorAll('.wall__price'), (card) => card.textContent?.trim());
     expect(cards).toEqual(['Riservato', 'Venduto']);
+    expect(root.querySelector('.wall__cart-toggle')).toBeNull();
+  });
+  it('sincronizza il pulsante del quadro con il carrello', async () => {
+    const { fixture, root, current, text } = await render();
+    const cart = TestBed.inject(CartService);
+
+    const toggle = current()!
+      .querySelector<HTMLButtonElement>('.wall__cart-toggle')!;
+
+    const trigger = root
+      .querySelector<HTMLButtonElement>('.cart-button')!;
+
+    expect(root.querySelectorAll('app-cart-drawer')).toHaveLength(1);
+    expect(trigger.closest('.wall__camera')).toBeNull();
+    expect(trigger.hidden).toBe(true);
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.textContent?.trim()).toBe('Aggiungi al carrello');
+
+    toggle.click();
+    await fixture.whenStable();
+
+    expect(cart.contains(ARTWORK.slug)).toBe(true);
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.textContent?.trim()).toBe('Nel carrello');
+    expect(trigger.hidden).toBe(false);
+    expect(text('.cart-button__count')).toBe('1');
+
+    cart.remove(ARTWORK.slug);
+    await fixture.whenStable();
+
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(trigger.hidden).toBe(true);
+  });
+
+  it('rimuove il quadro al secondo clic sulla parete', async () => {
+    const { fixture, current } = await render();
+
+    const toggle = current()!
+      .querySelector<HTMLButtonElement>('.wall__cart-toggle')!;
+
+    toggle.click();
+    await fixture.whenStable();
+
+    toggle.click();
+    await fixture.whenStable();
+
+    expect(TestBed.inject(CartService).isEmpty()).toBe(true);
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
   });
 });

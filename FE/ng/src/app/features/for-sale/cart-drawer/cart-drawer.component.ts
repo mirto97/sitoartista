@@ -14,7 +14,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize } from '../../../../../node_modules/rxjs/dist/types';
 
 import { StringsService } from '../../../core/strings/strings.service';
 import { CartService } from '../../../core/artworks/cart.service';
@@ -64,6 +64,7 @@ export class CartDrawerComponent {
 
   protected readonly opened = signal(false);
   protected readonly sending = signal(false);
+  readonly isSending = this.sending.asReadonly();
   protected readonly success = signal(false);
   protected readonly notice = signal('');
   protected readonly errors = signal<PurchaseRequestFieldErrors>({});

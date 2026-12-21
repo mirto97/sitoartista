@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Observable, of, Subject } from 'rxjs';
+import { Observable, of, Subject } from '../../../../node_modules/rxjs/dist/types';
 import { describe, expect, it, vi } from 'vitest';
 import { ContactApiService, ContactResult, ContactSubmission } from '../../core/api/contact-api.service';
 import { ContactFormComponent } from './contact-form.component';

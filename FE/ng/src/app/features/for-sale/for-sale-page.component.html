@@ -26,6 +26,11 @@
       </a>
     </div>
   } @else {
+    <app-cart-drawer
+      #cartDrawer
+      [zoomOpen]="zoom.active()"
+      [fallbackFocus]="scene"
+    />
     <div class="wall__camera">
       <div class="wall__css-background" aria-hidden="true"></div>
       @if (fallbackBackground; as background) {
@@ -68,13 +73,18 @@
             class="wall__item"
             [class.wall__item--current]="i === currentIndex()"
             [class.wall__item--arriving]="i === targetIndex()"
+            [class.wall--zoom]="zoom.active()"
+            [style.--ui-fade.ms]="config.zoom.uiFadeMs"
             [class.wall__item--round]="painting.artwork.shape === 'round'"
             [attr.aria-label]="painting.artwork.title"
             [attr.aria-hidden]="i !== currentIndex() ? 'true' : null"
             [style.--w-cm]="painting.size.w"
             [style.--h-cm]="painting.size.h"
           >
-            <div class="wall__artwork">
+            <div
+              class="wall__artwork"
+              [class.wall__artwork--zoomable]="i === currentIndex() && zoom.offered()"
+            >
               <picture>
                 <source type="image/avif" [srcset]="painting.artwork.wallAvifSrcset" sizes="(min-width: 900px) 40vw, 72vw" />
                 <source type="image/webp" [srcset]="painting.artwork.wallWebpSrcset" sizes="(min-width: 900px) 40vw, 72vw" />
@@ -89,14 +99,74 @@
                   draggable="false"
                 />
               </picture>
-              @if (painting.priceCard !== null) {
-                <span class="wall__price">{{ painting.priceCard }}</span>
+              @if (i === currentIndex() && zoom.active()) {
+                <img
+                  #sharp
+                  class="wall__sharp"
+                  [sizes]="zoom.imageWidth() + 'px'"
+                  [srcset]="painting.artwork.zoomWebpSrcset"
+                  [src]="painting.artwork.zoomImageUrl"
+                  [class.wall__sharp--visible]="zoom.phase() !== 'in'"
+                  alt=""
+                  draggable="false"
+                  decoding="async"
+                  hidden
+                  (load)="sharp.hidden = false"
+                  (error)="sharp.hidden = true"
+                />
               }
+
+              <span [class.wall__price]="painting.priceCard !== null">
+                {{ painting.priceCard }}
+
+                @if (
+                  i === currentIndex() &&
+                  targetIndex() === null &&
+                  zoom.offered()
+                ) {
+                  <button
+                    type="button"
+                    class="wall__lens"
+                    [disabled]="zoom.active()"
+                    [attr.aria-label]="strings.t('vendita.ingrandisci')"
+                    [title]="strings.t('vendita.lente')"
+                    (click)="zoom.open()"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="22"
+                      height="22"
+                      aria-hidden="true"
+                    >
+                      <circle cx="10.5" cy="10.5" r="6" />
+                      <path d="M15 15l5.5 5.5M10.5 8v5M8 10.5h5" />
+                    </svg>
+                  </button>
+                }
+              </span>
             </div>
             <div class="wall__label">
               <h2 class="wall__name">{{ painting.artwork.title }}</h2>
               @if (painting.metadata) {
                 <p class="wall__metadata">{{ painting.metadata }}</p>
+              }
+              @if (painting.purchasable) {
+                @let selected = cart.contains(painting.artwork.slug);
+
+                <button
+                  type="button"
+                  class="wall__cart-toggle"
+                  [attr.aria-pressed]="selected"
+                  [disabled]="
+                    i !== currentIndex() ||
+                    targetIndex() !== null ||
+                    zoom.active() ||
+                    cartDrawer.isSending()
+                  "
+                  (click)="cart.toggle(painting.artwork.slug)"
+                >
+                  {{ strings.t(selected ? 'quadro.nel_carrello' : 'quadro.aggiungi') }}
+                </button>
               }
             </div>
           </article>
@@ -109,6 +179,7 @@
       class="wall__arrow wall__arrow--previous"
       [attr.aria-disabled]="targetIndex() !== null ? 'true' : null"
       [hidden]="!hasPrevious()"
+      [disabled]="zoom.active()"
       [attr.aria-label]="strings.t('vendita.precedente')"
       (click)="navigate(-1)"
     >
@@ -121,6 +192,7 @@
       class="wall__arrow wall__arrow--next"
       [attr.aria-disabled]="targetIndex() !== null ? 'true' : null"
       [hidden]="!hasNext()"
+      [disabled]="zoom.active()"
       [attr.aria-label]="strings.t('vendita.successivo')"
       (click)="navigate(1)"
     >
@@ -128,6 +200,44 @@
         <path d="M9 5l7 7-7 7" />
       </svg>
     </button>
-    <p class="wall__status" role="status" aria-live="polite">{{ positionText() }}</p>
+    <div role="status" aria-live="polite">
+      <div class="wall__hint" hidden>
+        <span>
+          {{ strings.t('vendita.aiuto_zoom') }}
+        </span>
+
+        <button type="button">
+          {{ strings.t('vendita.aiuto_chiudi') }}
+        </button>
+      </div>
+    </div>
+    <p class="wall__status" role="status" aria-live="polite">
+      {{
+        zoom.phase() === 'open'
+          ? strings.t('quadro.dialogo', {
+              titolo: paintings[currentIndex()].artwork.title
+            })
+          : positionText()
+      }}
+    </p>
+
+    @if (zoom.phase() === 'open') {
+      <button
+        type="button"
+        class="wall__reduce"
+        [attr.aria-label]="strings.t('vendita.riduci')"
+        (click)="zoom.close()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="6" />
+          <path d="M15 15l5.5 5.5M8 10.5h5" />
+        </svg>
+      </button>
+    }  
   }
 </section>

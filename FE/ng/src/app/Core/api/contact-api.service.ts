@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, catchError, map, of } from 'rxjs';
+import { Observable, catchError, map, of } from '../../../../node_modules/rxjs/dist/types';
 import { ContactFieldErrors } from '../../lib/contact-validation';
 
 const ENDPOINT = '/api/contact';

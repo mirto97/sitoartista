@@ -1,5 +1,7 @@
 import type { WalkController } from '../../lib/scene-walk';
 import type { WhiteWallConfig } from '../../lib/white-wall-config';
+import { WallZoom } from './wall-zoom';
+import { bindZoomInput } from './wall-zoom-input';
 
 const WHEEL_GAP_MS = 80;
 const WHEEL_RESET_MS = 250;
@@ -18,11 +20,16 @@ export function bindWallInput(
   scene: HTMLElement,
   controller: Pick<WalkController, 'busy' | 'go'>,
   input: WhiteWallConfig['input'],
+  zoom?: WallZoom,
 ): () => void {
   const doc = scene.ownerDocument;
   const win = doc.defaultView!;
   const abort = new win.AbortController();
   const { signal } = abort;
+
+  if (zoom) {
+    bindZoomInput(scene, zoom, () => controller.busy, signal);
+  }
 
   let total = 0;
   let lastWheel = 0;
@@ -30,6 +37,7 @@ export function bindWallInput(
   let swipe: SwipeStart | null = null;
 
   const blocked = (event: Event): boolean =>
+    !!zoom?.active() ||
     event.defaultPrevented ||
     !!doc.querySelector('dialog[open]') ||
     (event.target instanceof Element &&

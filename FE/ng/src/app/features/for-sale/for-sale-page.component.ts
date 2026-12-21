@@ -1,9 +1,11 @@
 import {
   afterNextRender,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
+  effect,
   ElementRef,
   inject,
   Injector,
@@ -31,17 +33,23 @@ import {
 } from '../../lib/white-wall-geometry';
 import { WallMotion } from './wall-motion';
 import { bindWallInput } from './wall-input';
+import { WallZoom } from './wall-zoom';
+import { ARTWORK_PREFERENCES_STORAGE } from '../../core/artworks/artwork-preferences.service';
+import { bindZoomHint } from './wall-zoom-hint';
+import { CartDrawerComponent } from './cart-drawer/cart-drawer.component';
+import { CartService } from '../../core/artworks/cart.service';
 
 interface WallArtwork {
   readonly artwork: Artwork;
   readonly size: Size;
   readonly metadata: string;
   readonly priceCard: string | null;
+  readonly purchasable: boolean;
 }
 
 @Component({
   selector: 'app-for-sale-page',
-  imports: [RouterLink],
+  imports: [RouterLink, CartDrawerComponent],
   templateUrl: './for-sale-page.component.html',
   styleUrl: './for-sale-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,11 +58,14 @@ export class ForSalePageComponent {
   private readonly artworkService = inject(ArtworkService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly storage = inject(ARTWORK_PREFERENCES_STORAGE);
 
   private controller?: WalkController;
 
   protected readonly strings = inject(StringsService);
+  protected readonly cart = inject(CartService);
   protected readonly config = WHITE_WALL_SCENE;
+  protected readonly zoom = new WallZoom(this.config.zoom);
   protected readonly backgrounds = WHITE_WALL_BACKGROUNDS;
 
   protected readonly horizontal = this.config.orientations.horizontal;
@@ -76,6 +87,7 @@ export class ForSalePageComponent {
         this.strings.t('quadro.dimensioni'),
       ),
       priceCard: this.getPriceCard(artwork),
+      purchasable: this.cart.canAdd(artwork.slug),
     }));
 
   protected readonly maxCm: Size = {
@@ -107,10 +119,35 @@ export class ForSalePageComponent {
 
   constructor() {
     afterNextRender(() => this.observeScene());
+
+    let restoreFocus = false;
+
+    afterRenderEffect(() => {
+      const phase = this.zoom.phase();
+      const scene = this.sceneRef().nativeElement;
+
+      if (phase === 'open') {
+        restoreFocus = true;
+
+        scene
+          .querySelector<HTMLButtonElement>('.wall__reduce')
+          ?.focus({ preventScroll: true });
+      } else if (phase === 'idle' && restoreFocus) {
+        restoreFocus = false;
+
+        const lens = scene.querySelector<HTMLButtonElement>(
+          '.wall__lens',
+        );
+
+        (lens ?? scene).focus({ preventScroll: true });
+      }
+    });
   }
 
   protected navigate(delta: number): void {
-    this.controller?.go(delta);
+    if (!this.zoom.active()) {
+      this.controller?.go(delta);
+    }
   }
 
   private getPriceCard(artwork: Artwork): string | null {
@@ -171,24 +208,52 @@ export class ForSalePageComponent {
     const scene = this.sceneRef().nativeElement;
     const motion = new WallMotion(scene);
 
-    let pendingLayout = false;
+    const camera = scene.querySelector<HTMLElement>(
+      '.wall__camera',
+    )!;
 
     const controller = new WalkController(
       this.paintings.length,
       (from, to, done) => {
+        hint.restart();
         this.targetIndex.set(to);
         motion.play(from, to, this.config.walk, done);
       },
       (index) => {
         this.arrive(scene, index);
-
-        if (pendingLayout) update();
+        update();
       },
     );
 
     this.controller = controller;
+
+    const hint = bindZoomHint(
+      scene,
+      this.storage,
+      () =>
+        !controller.busy &&
+        !this.zoom.active() &&
+        this.zoom.offered(),
+    );
+
+    effect(
+      () => {
+        if (this.zoom.active()) {
+          hint.onZoom();
+        }
+      },
+      { injector: this.injector },
+    );
+
+    this.destroyRef.onDestroy(hint.destroy);
+
     this.destroyRef.onDestroy(
-      bindWallInput(scene, controller, this.config.input),
+      bindWallInput(
+        scene,
+        controller,
+        this.config.input,
+        this.zoom,
+      ),
     );
 
     const portraitQuery =
@@ -197,12 +262,7 @@ export class ForSalePageComponent {
         : null;
 
     const update = (): void => {
-      if (controller.busy) {
-        pendingLayout = true;
-        return;
-      }
-
-      pendingLayout = false;
+      if (controller.busy) return;
 
       const view = {
         W: scene.clientWidth,
@@ -245,9 +305,21 @@ export class ForSalePageComponent {
         controller.index,
       );
 
+      const { size, artwork } = this.paintings[controller.index];
+
+      this.zoom.layout(
+        camera,
+        view,
+        eyeY,
+        size,
+        k,
+        artwork.zoomImageWidth,
+      );
+
       this.beamBottom.set(
         Math.max(0, Math.round(band.beamBottomY)),
       );
+      hint.restart();
     };
 
     const observer =
@@ -270,7 +342,9 @@ export class ForSalePageComponent {
     update();
 
     this.destroyRef.onDestroy(() => {
+      this.zoom.destroy();
       motion.destroy();
+
       observer?.disconnect();
 
       if (!observer) {

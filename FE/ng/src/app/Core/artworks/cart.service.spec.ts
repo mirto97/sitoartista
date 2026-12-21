@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom, of } from 'rxjs';
+import { firstValueFrom, of } from '../../../../node_modules/rxjs/dist/types';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ArtworkService } from './artwork.service';

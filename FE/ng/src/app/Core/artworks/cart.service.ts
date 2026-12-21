@@ -3,7 +3,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { Observable, defer, of, tap } from 'rxjs';
+import { Observable, defer, of, tap } from '../../../../node_modules/rxjs/dist/types';
 
 import {
   calculateCartTotal,

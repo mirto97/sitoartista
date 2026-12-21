@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of, Subject } from 'rxjs';
+import { of, Subject } from '../../../../../node_modules/rxjs/dist/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CartDrawerComponent } from './cart-drawer.component';

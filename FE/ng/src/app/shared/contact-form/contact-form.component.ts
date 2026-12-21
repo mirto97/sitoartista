@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom } from '../../../../node_modules/rxjs/dist/types';
 import { ContactApiService, ContactResult } from '../../core/api/contact-api.service';
 import { StringsService } from '../../core/strings/strings.service';
 import {
